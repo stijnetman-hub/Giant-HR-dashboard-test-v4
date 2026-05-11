@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giant by Intelligence Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<!-- ===== LANDING ===== -->
+<div id="landing">
+  <div class="landing-menu"><span></span><span></span><span></span></div>
+
+  <div class="landing-center">
+    <div class="logo-wrap">
+      <img src="img/giant-logo.png" alt="GIANT — by Intelligence Group" class="logo-img">
+    </div>
+
+    <div class="tab-row">
+      <button class="tab-btn active">Giant</button>
+      <button class="tab-btn tab-btn-disabled">Campus</button>
+    </div>
+
+    <div class="role-block">
+      <div class="role-block-label">Selecteer je rol om verder te gaan</div>
+      <select class="role-select" id="roleSelect" onchange="checkRole()">
+        <option value="">— Kies je rol —</option>
+        <option value="recruiter" disabled style="text-decoration:line-through;color:#c4c4c4">Recruiter</option>
+        <option value="hr">HR Manager</option>
+      </select>
+    </div>
+
+
+
+    <div class="search-row">
+      <div class="search-field">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <input type="text" placeholder="Zoek op functie">
+      </div>
+      <button class="country-btn">🇳🇱 Nederland <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:4px"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+
+    <div class="filter-row">
+      <select class="filter-sel"><option>Alle regio's</option><option>Noord-Holland</option><option>Zuid-Holland</option><option>Zeeland</option><option>Noord-Brabant</option><option>Utrecht</option><option>Gelderland</option><option>Overijssel</option><option>Flevoland</option><option>Friesland</option><option>Groningen</option><option>Drenthe</option><option>Limburg</option></select>
+      <select class="filter-sel"><option>Alle ervaringsniveaus</option><option>Junior</option><option>Medior</option><option>Senior</option></select>
+    </div>
+
+    <button class="enter-btn off" id="enterBtn" onclick="enterDashboard()">
+      Ga naar dashboard
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <div class="user-badge"><div class="avatar">SE</div> Stijn Etman</div>
+  <div class="footer">Intelligence Group | 2026 &nbsp;<a href="#">Privacyverklaring</a></div>
+</div>
+
+<!-- DASHBOARD -->
+<!-- ===== DASHBOARD ===== -->
+<div id="dashboard">
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sb-logo" onclick="goToLanding()" style="cursor:pointer;" title="Terug naar startpagina">
+        <img src="img/giant-logo.png" alt="GIANT — by Intelligence Group" class="sb-logo-img">
+      </div>
+      <div class="nav">
+        <div class="ni active" onclick="showPage('samenvatting')">Samenvatting</div>
+        <div class="ni ni-disabled">Baanvoorkeur</div>
+        <div class="ni ni-disabled">Mediakanalen <span style="color:#d1d5db;font-size:11px">›</span></div>
+        <div class="ni ni-disabled">AI Impact <span class="nb">Nieuw</span></div>
+        <div class="ni" id="nav-retentie" style="display:none" onclick="showPage('retentie')">Retentie <span class="nb">HR</span></div>
+        <div class="ni" id="nav-benchmark" style="display:none" onclick="showPage('benchmark')">Benchmark <span class="nb">HR</span></div>
+        <div class="ni ni-disabled" id="nav-salaris" style="display:none">Salarisdata <span class="nb">HR</span></div>
+        <div class="ni ni-disabled">Achtergrondkenmerken</div>
+        <div class="ni ni-disabled">Vraag <span style="color:#d1d5db;font-size:11px">›</span></div>
+        <div class="ni ni-disabled">Ranking</div>
+        <div class="ni ni-disabled">Internationale mobiliteit</div>
+        <div class="ns">Ontdek meer talent</div>
+        <div class="ni ni-disabled">Campus <span class="nb">Plus</span></div>
+        <div class="ni ni-disabled">Vast / Flex <span class="nb">Plus</span></div>
+        <div class="ni ni-disabled">Internationaal talent <span class="nb">Plus</span></div>
+      </div>
+      <div class="sb-user"><div class="avatar" style="width:26px;height:26px;font-size:10px">SE</div> Stijn Etman</div>
+    </nav>
+
+    <!-- Main -->
+    <div class="main">
+
+      <!-- Topnav -->
+      <div class="topnav">
+        <div class="tn-left">
+          <div class="tn-ctx">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            <span id="ctx-label">Campagne Manager</span> 🇳🇱
+          </div>
+          <div class="tn-srch">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            Zoeken…
+          </div>
+        </div>
+        <div class="tn-right">
+          <span class="role-chip" id="role-chip">Recruiter</span>
+          <span style="cursor:pointer">☆</span>
+          <span style="cursor:pointer">⬇</span>
+          <span class="notif">🔔<span class="ndot">16</span></span>
+          <span style="cursor:pointer">☰</span>
+        </div>
+      </div>
+
+      <!-- Toggle bar: samenvatting -->
+      <div class="toggle-bar" id="main-toggle-bar">
+        <div class="view-toggle">
+          <button class="vt-btn active" onclick="setView('simple')">Totaal overzicht</button>
+          <button class="vt-btn" onclick="setView('detailed')">Gedetailleerd overzicht</button>
+        </div>
+        <div class="vm">Functie: <b>Verpleegkundige</b> &nbsp;·&nbsp; Regio: <b>Nederland</b> &nbsp;·&nbsp; Niveau: <b>Medior</b></div>
+      </div>
+
+      <!-- Toggle bar: retentie -->
+      <div class="toggle-bar" id="retentie-toggle-bar" style="display:none">
+        <div class="view-toggle">
+          <button class="vt-btn active" id="ret-btn-simple" onclick="setRetentieView('simple')">Totaal overzicht</button>
+          <button class="vt-btn" id="ret-btn-detailed" onclick="setRetentieView('detailed')">Gedetailleerd overzicht</button>
+        </div>
+        <div class="vm">Retentie &amp; Interne Mobiliteit &nbsp;·&nbsp; Alle afdelingen</div>
+      </div>
+
+      <!-- Content -->
+      <div class="content"><div class="content-outer">
+
+        <!-- PAGE: samenvatting -->
+        <div id="page-samenvatting">
+
+        <!-- ===== SIMPLE (visual) ===== -->
+        <div id="view-simple">
+
+          <!-- Header -->
+          <div style="background:white;border-radius:12px;border:1px solid #ebebeb;padding:18px 22px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;animation:fadeUp .3s ease">
+            <div>
+              <div style="font-size:16px;font-weight:700;margin-bottom:2px">Verpleegkundige — Nederland</div>
+              <div style="font-size:12px;color:#9ca3af">Medior · Bijgewerkt april 2026</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="text-align:center;background:#fff5f5;border:2px solid #C8102E;border-radius:10px;padding:8px 18px">
+                <div style="font-size:26px;font-weight:700;color:#C8102E;line-height:1">6,0</div>
+                <div style="font-size:10px;color:#6b7280;margin-top:2px">Wervingsscore</div>
+              </div>
+              <div style="font-size:12px;color:#6b7280;max-width:100px;line-height:1.5">Redelijk moeilijk om te werven</div>
+            </div>
+          </div>
+
+          <!-- Draggable kaarten grid -->
+          <div id="simple-card-grid" class="simple-card-grid">
+            <div class="simple-card" draggable="true" data-card-id="actief" style="padding:22px 20px;position:relative;overflow:hidden;border-top:3px solid #10b981">
+              <span class="simple-drag-handle">⠿</span>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;font-weight:500;margin-bottom:10px">Actief zoekend</div>
+              <div style="font-size:46px;font-weight:700;color:#10b981;line-height:1">20<span style="font-size:20px;color:#9ca3af;font-weight:400">%</span></div>
+              <div style="margin-top:10px;display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:#ecfdf5;color:#10b981">↑ +9% vs. landelijk</div>
+              <svg viewBox="0 0 80 30" style="width:100%;margin-top:12px;display:block">
+                <polyline points="0,25 13,22 26,20 40,18 53,15 66,12 80,10" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="0,25 13,22 26,20 40,18 53,15 66,12 80,10" fill="url(#g1)" stroke="none"/>
+                <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10b981" stop-opacity="0.15"/><stop offset="100%" stop-color="#10b981" stop-opacity="0"/></linearGradient></defs>
+              </svg>
+            </div>
+
+            <div class="simple-card" draggable="true" data-card-id="latent" style="padding:22px 20px;position:relative;overflow:hidden;border:2px solid #f59e0b;border-top:3px solid #f59e0b">
+              <span class="simple-drag-handle">⠿</span>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;font-weight:500;margin-bottom:6px">Latente kandidaten</div>
+              <div style="font-size:60px;font-weight:700;color:#f59e0b;line-height:1">56<span style="font-size:28px;color:#9ca3af;font-weight:400">%</span></div>
+              <div style="margin-top:8px;font-size:12px;color:#6b7280;line-height:1.4">Grootste groep — open voor een goed aanbod</div>
+              <div style="display:flex;justify-content:center;margin-top:12px">
+                <svg viewBox="0 0 80 80" width="72" height="72">
+                  <circle cx="40" cy="40" r="30" fill="none" stroke="#f0f0f0" stroke-width="12"/>
+                  <circle cx="40" cy="40" r="30" fill="none" stroke="#f59e0b" stroke-width="12" stroke-dasharray="105 83" stroke-dashoffset="25" id="donut-latent"/>
+                  <circle cx="40" cy="40" r="30" fill="none" stroke="#10b981" stroke-width="12" stroke-dasharray="38 150" stroke-dashoffset="-80"/>
+                  <circle cx="40" cy="40" r="30" fill="none" stroke="#e8e8e8" stroke-width="12" stroke-dasharray="45 143" stroke-dashoffset="-118"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="simple-card" draggable="true" data-card-id="nietzoeked" style="padding:22px 20px;position:relative;overflow:hidden;border-top:3px solid #C8102E">
+              <span class="simple-drag-handle">⠿</span>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;font-weight:500;margin-bottom:10px">Niet op zoek</div>
+              <div style="font-size:46px;font-weight:700;color:#C8102E;line-height:1">24<span style="font-size:20px;color:#9ca3af;font-weight:400">%</span></div>
+              <div style="margin-top:10px;display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:#fff5f5;color:#C8102E">↓ moeilijk bereikbaar</div>
+              <svg viewBox="0 0 80 30" style="width:100%;margin-top:12px;display:block">
+                <polyline points="0,10 13,12 26,11 40,14 53,16 66,18 80,20" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="simple-card" draggable="true" data-card-id="vacatures" style="padding:18px 20px">
+              <span class="simple-drag-handle">⠿</span>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;font-weight:500;margin-bottom:6px">Openstaande vacatures</div>
+              <div style="font-size:34px;font-weight:700;line-height:1">72</div>
+              <div style="margin-top:6px;display:inline-flex;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:#eff6ff;color:#3b82f6">↑ +14% dit kwartaal</div>
+              <div style="display:flex;align-items:flex-end;gap:4px;height:36px;margin-top:12px">
+                <div style="flex:1;background:#e8e8e8;border-radius:3px 3px 0 0;height:55%"></div>
+                <div style="flex:1;background:#e8e8e8;border-radius:3px 3px 0 0;height:65%"></div>
+                <div style="flex:1;background:#e8e8e8;border-radius:3px 3px 0 0;height:50%"></div>
+                <div style="flex:1;background:#e8e8e8;border-radius:3px 3px 0 0;height:70%"></div>
+                <div style="flex:1;background:#e8e8e8;border-radius:3px 3px 0 0;height:60%"></div>
+                <div style="flex:1;background:#3b82f6;border-radius:3px 3px 0 0;height:88%"></div>
+              </div>
+            </div>
+
+            <div class="simple-card" draggable="true" data-card-id="verloop" id="kpi-verloop" style="padding:18px 20px">
+              <span class="simple-drag-handle">⠿</span>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;font-weight:500;margin-bottom:6px">Verlooprisico</div>
+              <div style="font-size:34px;font-weight:700;line-height:1">18<span style="font-size:16px;color:#9ca3af;font-weight:400">%</span></div>
+              <div style="margin-top:6px;display:inline-flex;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:#fff5f5;color:#C8102E">↑ hoog (norm 12%)</div>
+              <div style="display:flex;justify-content:center;margin-top:8px">
+                <svg viewBox="0 0 80 46" width="80" height="46">
+                  <path d="M8 44 A 32 32 0 0 1 72 44" fill="none" stroke="#f0f0f0" stroke-width="10" stroke-linecap="round"/>
+                  <path d="M8 44 A 32 32 0 0 1 72 44" fill="none" stroke="#C8102E" stroke-width="10" stroke-linecap="round" stroke-dasharray="65 101"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="simple-card" draggable="true" data-card-id="salaris" style="padding:18px 20px">
+              <span class="simple-drag-handle">⠿</span>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;font-weight:500;margin-bottom:6px">Gem. salaris</div>
+              <div style="font-size:34px;font-weight:700;line-height:1">€3.650</div>
+              <div style="margin-top:6px;display:inline-flex;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:#f3f4f6;color:#6b7280">≈ marktconform</div>
+              <div style="margin-top:12px;display:flex;flex-direction:column;gap:5px">
+                <div style="display:flex;align-items:center;gap:6px;font-size:11px">
+                  <span style="color:#6b7280;width:40px">Jij</span>
+                  <div style="flex:1;height:7px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:68%;height:100%;background:#1a2340;border-radius:4px"></div></div>
+                  <span style="font-weight:600;font-size:11px">€3.650</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;font-size:11px">
+                  <span style="color:#6b7280;width:40px">Markt</span>
+                  <div style="flex:1;height:7px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:68%;height:100%;background:#e8e8e8;border-radius:4px"></div></div>
+                  <span style="font-weight:600;font-size:11px;color:#9ca3af">€3.650</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ===== DETAILED (text-based) ===== -->
+        <!-- ===== DETAILED ===== -->
+        <div id="view-detailed" style="display:none">
+          <div id="card-grid" class="card-grid">
+            <!-- Gauge -->
+            <div class="card" draggable="true" data-card-id="wervingshaalbaarheid">
+              <div class="ch"><span class="drag-handle">⠿</span><span class="ct">Wervingshaalbaarheid</span><div class="ca"><span>✦</span><span>ℹ</span><span>⬇</span></div></div>
+              <div class="gauge-wrap">
+                <svg width="160" height="88" viewBox="0 0 160 88">
+                  <defs><linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#C8102E"/><stop offset="30%" style="stop-color:#f97316"/><stop offset="60%" style="stop-color:#f59e0b"/><stop offset="100%" style="stop-color:#10b981"/></linearGradient></defs>
+                  <path d="M14 82 A 66 66 0 0 1 146 82" fill="none" stroke="#f0f0f0" stroke-width="12" stroke-linecap="round"/>
+                  <path d="M14 82 A 66 66 0 0 1 146 82" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round"/>
+                  <line x1="80" y1="82" x2="95" y2="34" stroke="#1a2340" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="80" cy="82" r="5" fill="#1a2340"/>
+                  <text x="10" y="98" font-size="10" fill="#9ca3af" font-family="Inter">0</text>
+                  <text x="142" y="98" font-size="10" fill="#9ca3af" font-family="Inter">10</text>
+                </svg>
+                <div class="gauge-val">6,0</div>
+                <div class="gauge-sub">Redelijk moeilijk om te werven</div>
+              </div>
+            </div>
+
+            <!-- Donut + leeftijd -->
+            <div class="card" draggable="true" data-card-id="geslacht" style="grid-column:span 2">
+              <div class="ch"><span class="drag-handle">⠿</span><span class="ct">Geslacht & leeftijdsverdeling</span><div class="ca"><span>✦</span><span>ℹ</span><span>⬇</span></div></div>
+              <div style="display:flex;gap:28px;align-items:center">
+                <div class="donut-row">
+                  <svg width="88" height="88" viewBox="0 0 88 88">
+                    <circle cx="44" cy="44" r="32" fill="none" stroke="#f0f0f0" stroke-width="14"/>
+                    <circle cx="44" cy="44" r="32" fill="none" stroke="#1a2340" stroke-width="14" stroke-dasharray="126 75" stroke-dashoffset="25"/>
+                    <circle cx="44" cy="44" r="32" fill="none" stroke="#7c9cc0" stroke-width="14" stroke-dasharray="34 167" stroke-dashoffset="-101"/>
+                  </svg>
+                  <div class="d-legend">
+                    <div class="dl-row"><div class="dl-dot" style="background:#1a2340"></div>Vrouw: 69%</div>
+                    <div class="dl-row"><div class="dl-dot" style="background:#7c9cc0"></div>Man: 31%</div>
+                  </div>
+                </div>
+                <div style="flex:1">
+                  <div style="font-size:12px;color:#6b7280;margin-bottom:8px;font-weight:500">Leeftijdsverdeling</div>
+                  <div class="bc">
+                    <div class="bcr"><div class="bc-lbl">18–24 jaar</div><div class="bc-bw"><div class="bc-b p" style="width:18%"></div></div><div class="bc-vs"><span class="bc-v1">18%</span></div></div>
+                    <div class="bcr"><div class="bc-lbl">25–34 jaar</div><div class="bc-bw"><div class="bc-b p" style="width:34%"></div></div><div class="bc-vs"><span class="bc-v1">34%</span></div></div>
+                    <div class="bcr"><div class="bc-lbl">35–44 jaar</div><div class="bc-bw"><div class="bc-b p" style="width:27%"></div></div><div class="bc-vs"><span class="bc-v1">27%</span></div></div>
+                    <div class="bcr"><div class="bc-lbl">45–54 jaar</div><div class="bc-bw"><div class="bc-b p" style="width:14%"></div></div><div class="bc-vs"><span class="bc-v1">14%</span></div></div>
+                    <div class="bcr"><div class="bc-lbl">55+ jaar</div><div class="bc-bw"><div class="bc-b p" style="width:7%"></div></div><div class="bc-vs"><span class="bc-v1">7%</span></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity blocks -->
+            <div class="card" draggable="true" data-card-id="activiteit">
+              <div class="ch"><span class="drag-handle">⠿</span><span class="ct">Activiteit op de arbeidsmarkt</span><div class="ca"><span>✦</span><span>ℹ</span><span>⬇</span></div></div>
+              <div class="people-grid">
+                <!-- 10 groen (actief 20%) -->
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#1a2340"/><path d="M1 18 C1 12 13 12 13 18" fill="#1a2340"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#1a2340"/><path d="M1 18 C1 12 13 12 13 18" fill="#1a2340"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#1a2340"/><path d="M1 18 C1 12 13 12 13 18" fill="#1a2340"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#1a2340"/><path d="M1 18 C1 12 13 12 13 18" fill="#1a2340"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#1a2340"/><path d="M1 18 C1 12 13 12 13 18" fill="#1a2340"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#1a2340"/><path d="M1 18 C1 12 13 12 13 18" fill="#1a2340"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#1a2340"/><path d="M1 18 C1 12 13 12 13 18" fill="#1a2340"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#1a2340"/><path d="M1 18 C1 12 13 12 13 18" fill="#1a2340"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#1a2340"/><path d="M1 18 C1 12 13 12 13 18" fill="#1a2340"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#1a2340"/><path d="M1 18 C1 12 13 12 13 18" fill="#1a2340"/></svg>
+                <!-- 28 oranje (latent 56%) -->
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#7c3aed"/><path d="M1 18 C1 12 13 12 13 18" fill="#7c3aed"/></svg>
+                <!-- 12 grijs (niet op zoek 24%) -->
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#d1d5db"/><path d="M1 18 C1 12 13 12 13 18" fill="#d1d5db"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#d1d5db"/><path d="M1 18 C1 12 13 12 13 18" fill="#d1d5db"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#d1d5db"/><path d="M1 18 C1 12 13 12 13 18" fill="#d1d5db"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#d1d5db"/><path d="M1 18 C1 12 13 12 13 18" fill="#d1d5db"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#d1d5db"/><path d="M1 18 C1 12 13 12 13 18" fill="#d1d5db"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#d1d5db"/><path d="M1 18 C1 12 13 12 13 18" fill="#d1d5db"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#d1d5db"/><path d="M1 18 C1 12 13 12 13 18" fill="#d1d5db"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#d1d5db"/><path d="M1 18 C1 12 13 12 13 18" fill="#d1d5db"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#d1d5db"/><path d="M1 18 C1 12 13 12 13 18" fill="#d1d5db"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#d1d5db"/><path d="M1 18 C1 12 13 12 13 18" fill="#d1d5db"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#d1d5db"/><path d="M1 18 C1 12 13 12 13 18" fill="#d1d5db"/></svg>
+                <svg width="14" height="18" viewBox="0 0 14 18"><circle cx="7" cy="5" r="4" fill="#d1d5db"/><path d="M1 18 C1 12 13 12 13 18" fill="#d1d5db"/></svg>
+              </div>
+              <div class="people-legend">
+                <div class="people-legend-row"><span class="legend-dot" style="background:#1a2340"></span><span><strong>20%</strong> Actief op zoek <span style="color:#9ca3af;font-size:11px">· +9% boven landelijk</span></span></div>
+                <div class="people-legend-row"><span class="legend-dot" style="background:#7c3aed"></span><span><strong>56%</strong> Latent zoekend <span style="color:#9ca3af;font-size:11px">· open voor aanbod</span></span></div>
+                <div class="people-legend-row"><span class="legend-dot" style="background:#d1d5db"></span><span><strong>24%</strong> Niet op zoek</span></div>
+              </div>
+            </div>
+
+            <!-- Bar chart -->
+            <div class="card" draggable="true" data-card-id="arbeidsvoorwaarden" style="grid-column:span 2">
+              <div class="ch"><span class="drag-handle">⠿</span><span class="ct">Belangrijkste arbeidsvoorwaarden</span><div class="ca"><span>✦</span><span>ℹ</span><span>⬇</span></div></div>
+              <div class="bc">
+                <div class="bcr"><div class="bc-lbl">(Flexibele) werktijden</div><div class="bc-bw"><div class="bc-b s" style="width:45%"></div><div class="bc-b p" style="width:72%"></div></div><div class="bc-vs"><span class="bc-v1">72%</span><span class="bc-v2">/ 45%</span></div></div>
+                <div class="bcr"><div class="bc-lbl">Thuiswerken</div><div class="bc-bw"><div class="bc-b s" style="width:34%"></div><div class="bc-b p" style="width:68%"></div></div><div class="bc-vs"><span class="bc-v1">68%</span><span class="bc-v2">/ 34%</span></div></div>
+                <div class="bcr"><div class="bc-lbl">Vakantiedagen</div><div class="bc-bw"><div class="bc-b s" style="width:41%"></div><div class="bc-b p" style="width:42%"></div></div><div class="bc-vs"><span class="bc-v1">42%</span><span class="bc-v2">/ 41%</span></div></div>
+                <div class="bcr"><div class="bc-lbl">Reiskostenvergoeding</div><div class="bc-bw"><div class="bc-b s" style="width:36%"></div><div class="bc-b p" style="width:35%"></div></div><div class="bc-vs"><span class="bc-v1">35%</span><span class="bc-v2">/ 36%</span></div></div>
+                <div class="bcr"><div class="bc-lbl">Pensioenregeling</div><div class="bc-bw"><div class="bc-b s" style="width:36%"></div><div class="bc-b p" style="width:29%"></div></div><div class="bc-vs"><span class="bc-v1">29%</span><span class="bc-v2">/ 36%</span></div></div>
+              </div>
+              <div style="font-size:11px;color:#9ca3af;margin-top:10px;display:flex;gap:12px">
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:#1a2340;display:inline-block"></span>Doelgroep</span>
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:#dde1e9;display:inline-block"></span>Landelijk</span>
+              </div>
+            </div>
+
+            <!-- Vacatures -->
+            <div class="card" draggable="true" data-card-id="vacatures">
+              <div class="ch"><span class="drag-handle">⠿</span><span class="ct">Vacatures</span><div class="ca"><span>ℹ</span><span>⬇</span></div></div>
+              <div class="vac-nums">
+                <div><div class="vac-n">72</div><div class="vac-l">openstaande vacatures</div></div>
+                <div><div class="vac-n">713</div><div class="vac-l">geplaatste vacatures</div></div>
+              </div>
+            </div>
+
+            <!-- Media -->
+            <div class="card" draggable="true" data-card-id="media">
+              <div class="ch"><span class="drag-handle">⠿</span><span class="ct">Belangrijkste media in baanzoektocht</span><div class="ca"><span>✦</span><span>ℹ</span><span>⬇</span></div></div>
+              <div class="media-list">
+                <div class="media-row"><span class="m-rank">1</span><div class="m-icon" style="background:#0077b5;color:white">in</div><span class="m-name">LinkedIn</span></div>
+                <div class="media-row"><span class="m-rank">2</span><div class="m-icon" style="background:#003a9b;color:white">I</div><span class="m-name">Indeed</span></div>
+                <div class="media-row"><span class="m-rank">3</span><div class="m-icon" style="background:#e8640c;color:white">NV</div><span class="m-name">Nationale Vacaturebank</span></div>
+                <div class="media-row"><span class="m-rank">4</span><div class="m-icon" style="background:#009fe3;color:white">W</div><span class="m-name">Werkzoeken.nl</span></div>
+                <div class="media-row"><span class="m-rank">5</span><div class="m-icon" style="background:#6d28d9;color:white">VV</div><span class="m-name">Vacature Via</span></div>
+              </div>
+            </div>
+
+            <!-- Salarisdata (HR only) -->
+            <div class="card" id="card-salary" draggable="true" data-card-id="salarisdata">
+              <div class="ch"><span class="drag-handle">⠿</span><span class="ct">Salarisdata per niveau</span><div class="ca"><span>✦</span><span>ℹ</span><span>⬇</span></div></div>
+              <table class="sal-tbl">
+                <thead><tr><th>Niveau</th><th>Markt</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Junior</td><td>€2.900</td><td><span class="sal-b sb-up">↑ boven markt</span></td></tr>
+                  <tr><td>Medior</td><td>€3.650</td><td><span class="sal-b sb-ok">≈ marktconform</span></td></tr>
+                  <tr><td>Senior</td><td>€4.400</td><td><span class="sal-b sb-lo">↓ onder markt</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+        </div><!-- /page-samenvatting -->
+
+        </div><!-- /page-samenvatting -->
+
+        <!-- PAGE: benchmark -->
+        <div id="page-benchmark" style="display:none">
+
+          <!-- Benchmark view toggle -->
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div>
+              <div style="font-size:17px;font-weight:700;color:#1a2340">Benchmark</div>
+              <div style="font-size:12px;color:#9ca3af;margin-top:2px">Vergelijk jouw organisatie met de markt</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;position:relative">
+              <div style="position:relative">
+                <button id="bm-upload-btn" onclick="openUpload()" style="display:flex;align-items:center;gap:9px;background:#C8102E;border:none;color:white;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(200,16,46,0.35)" onmouseover="this.style.background='#a00d25';this.style.boxShadow='0 6px 18px rgba(200,16,46,0.45)'" onmouseout="this.style.background='#C8102E';this.style.boxShadow='0 4px 14px rgba(200,16,46,0.35)'">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  Upload eigen data
+                </button>
+                <div id="seg-nudge" style="display:none;position:absolute;top:calc(100% + 10px);right:0;width:280px;background:#1a2340;color:white;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.5;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,0.2)">
+                  <div style="font-weight:700;margin-bottom:4px">Segmentatie ingevuld ✓</div>
+                  Upload nu je eigen data via de knop hierboven om te kunnen benchmarken op jouw specifieke segment.
+                  <div style="position:absolute;top:-6px;right:28px;width:12px;height:12px;background:#1a2340;transform:rotate(45deg)"></div>
+                </div>
+              </div>
+              <div class="view-toggle" id="bm-view-toggle">
+                <button class="vt-btn active" id="bm-btn-simple" onclick="setBmView('simple')">Visueel</button>
+                <button class="vt-btn" id="bm-btn-detailed" onclick="setBmView('detailed')">Uitgeschreven</button>
+              </div>
+              <button class="bm-help-btn" onclick="startBenchmarkTour()" title="Uitleg / tour starten" aria-label="Uitleg starten">?</button>
+            </div>
+          </div>
+
+          <!-- TOP: Segmentatie + Blokken beheer -->
+          <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;flex-wrap:wrap">
+
+            <!-- Segmentatie -->
+            <div id="bm-segmentatie" style="background:white;border-radius:12px;border:1px solid #ebebeb;padding:18px 20px;flex:1;min-width:280px;animation:fadeUp .3s ease">
+              <div style="font-size:13px;font-weight:600;color:#1a2340;margin-bottom:14px;display:flex;align-items:center;gap:8px">
+                <span style="width:6px;height:6px;border-radius:50%;background:#C8102E;display:inline-block"></span>
+                Segmentatie
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <div style="flex:1;min-width:120px">
+                  <div style="font-size:11px;color:#6b7280;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px">Sector</div>
+                  <select id="seg-sector" onchange="onSectorChange()" class="seg-select">
+                    <option>Algemeen</option>
+                    <option>Zorg &amp; Welzijn</option>
+                    <option>Financiële diensten</option>
+                    <option>Kinderopvang</option>
+                    <option>IT &amp; Technologie</option>
+                    <option>Productie &amp; Industrie</option>
+                    <option>Overheid</option>
+                    <option>Retail</option>
+                  </select>
+                </div>
+                <div style="flex:1;min-width:120px">
+                  <div style="font-size:11px;color:#6b7280;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px">Vakgebied</div>
+                  <select id="seg-vakgebied" onchange="onVakgebiedChange()" class="seg-select" disabled>
+                    <option>Algemeen</option>
+                  </select>
+                </div>
+                <div style="flex:1;min-width:120px">
+                  <div style="font-size:11px;color:#6b7280;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px">Regio</div>
+                  <select id="seg-regio" onchange="onRegioChange()" class="seg-select" disabled>
+                    <option>Algemeen</option>
+                  </select>
+                </div>
+                <div style="flex:1;min-width:120px">
+                  <div style="font-size:11px;color:#6b7280;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px">Bedrijfsgrootte</div>
+                  <select id="seg-grootte" onchange="onGrootteChange()" class="seg-select" disabled>
+                    <option>Algemeen</option>
+                  </select>
+                </div>
+                <div style="flex:1;min-width:120px">
+                  <div style="font-size:11px;color:#6b7280;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px">Bedrijfsgroepering</div>
+                  <select id="seg-groepering" onchange="updateMarketBars()" class="seg-select" disabled>
+                    <option>Algemeen</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Blokken beheer -->
+            <div id="bm-blokken-beheer" style="background:white;border-radius:12px;border:1px solid #ebebeb;padding:18px 20px;min-width:220px;animation:fadeUp .3s ease">
+              <div style="font-size:13px;font-weight:600;color:#1a2340;margin-bottom:14px;display:flex;align-items:center;gap:8px">
+                <span style="width:6px;height:6px;border-radius:50%;background:#C8102E;display:inline-block"></span>
+                Blokken beheren
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer">
+                  <input type="checkbox" checked onchange="toggleBlock('blok-verzuim')" style="accent-color:#C8102E;width:15px;height:15px">
+                  Verzuimcijfers
+                </label>
+                <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer">
+                  <input type="checkbox" checked onchange="toggleBlock('blok-salaris')" style="accent-color:#C8102E;width:15px;height:15px">
+                  Salarisdata
+                </label>
+                <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer">
+                  <input type="checkbox" checked onchange="toggleBlock('blok-arb')" style="accent-color:#C8102E;width:15px;height:15px">
+                  Secundaire arbeidsvoorwaarden
+                </label>
+                <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer">
+                  <input type="checkbox" checked onchange="toggleBlock('blok-verloop')" style="accent-color:#C8102E;width:15px;height:15px">
+                  Verloop
+                </label>
+                <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer">
+                  <input type="checkbox" checked onchange="toggleBlock('blok-leeftijd')" style="accent-color:#C8102E;width:15px;height:15px">
+                  Leeftijdsopbouw
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div id="bm-blokken-container">
+          <!-- BLOK: Verzuimcijfers -->
+          <div id="blok-verzuim" class="bm-blok">
+            <div class="drag-handle" title="Versleep blok"><span></span><span></span><span></span></div>
+            <div class="bm-blok-header">
+              <div class="bm-blok-title">Verzuimcijfers</div>
+              <div class="bm-blok-actions">
+                <button class="bm-edit-btn" onclick="toggleEdit('verzuim')">✏ Eigen data invullen</button>
+              </div>
+            </div>
+            <div id="edit-verzuim" class="bm-edit-form" style="display:none">
+              <div class="bm-form-row">
+                <div class="bm-form-field"><label>Kortdurend verzuim (%)</label><input type="number" step="0.1" placeholder="bijv. 3.2" id="inp-verzuim-kort" oninput="runBenchmark()"></div>
+                <div class="bm-form-field"><label>Langdurend verzuim (%)</label><input type="number" step="0.1" placeholder="bijv. 1.8" id="inp-verzuim-lang" oninput="runBenchmark()"></div>
+                <div class="bm-form-field"><label>Totaal verzuim (%)</label><input type="number" step="0.1" placeholder="bijv. 5.0" id="inp-verzuim-totaal" oninput="runBenchmark()"></div>
+                <div class="bm-form-field"><label>Meldingsfrequentie</label><input type="number" step="0.1" placeholder="bijv. 1.4" id="inp-verzuim-freq" oninput="runBenchmark()"></div>
+              </div>
+            </div>
+            <div class="bm-chart-area" id="chart-verzuim">
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">Kortdurend verzuim</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-verzuim-kort-own"></div></div><span class="bm-bar-val" id="val-verzuim-kort-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:32%"></div></div><span class="bm-bar-val">3,2%</span></div>
+                </div>
+                <div class="bm-status" id="status-verzuim-kort">—</div>
+              </div>
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">Langdurend verzuim</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-verzuim-lang-own"></div></div><span class="bm-bar-val" id="val-verzuim-lang-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:18%"></div></div><span class="bm-bar-val">1,8%</span></div>
+                </div>
+                <div class="bm-status" id="status-verzuim-lang">—</div>
+              </div>
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">Totaal verzuim</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-verzuim-totaal-own"></div></div><span class="bm-bar-val" id="val-verzuim-totaal-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:50%"></div></div><span class="bm-bar-val">5,0%</span></div>
+                </div>
+                <div class="bm-status" id="status-verzuim-totaal">—</div>
+              </div>
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">Meldingsfrequentie</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-verzuim-freq-own"></div></div><span class="bm-bar-val" id="val-verzuim-freq-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:28%"></div></div><span class="bm-bar-val">1,4x</span></div>
+                </div>
+                <div class="bm-status" id="status-verzuim-freq">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOK: Salarisdata -->
+          <div id="blok-salaris" class="bm-blok">
+            <div class="drag-handle" title="Versleep blok"><span></span><span></span><span></span></div>
+            <div class="bm-blok-header">
+              <div class="bm-blok-title">Salarisdata</div>
+              <div class="bm-blok-actions">
+                <button class="bm-edit-btn" onclick="toggleSalarishuisPanel()">📂 Salarishuis</button>
+                <button class="bm-edit-btn" onclick="toggleEdit('salaris')">✏ Eigen data</button>
+              </div>
+            </div>
+
+            <!-- Functie / beroepsgroep selector -->
+            <div style="padding:12px 0 14px;border-bottom:1px solid #f3f4f6;margin-bottom:14px">
+              <div style="font-size:11px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px">Selecteer functie / beroepsgroep</div>
+              <input list="sal-functie-list" id="sal-functie"
+                     placeholder="Sector gemiddelde (of zoek op functie...)"
+                     onchange="onFunctieChange()" oninput="onFunctieChange()"
+                     style="width:100%;padding:8px 12px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:13px;font-family:inherit;color:#1a2340;outline:none;box-sizing:border-box"
+                     onfocus="this.style.borderColor='#C8102E'" onblur="this.style.borderColor='#e0e0e0'">
+              <datalist id="sal-functie-list">
+                <option value="Verpleegkundige"><option value="Verpleegkundig specialist"><option value="Verzorgende IG">
+                <option value="HR medewerker"><option value="HR adviseur"><option value="Recruiter"><option value="Payroll medewerker">
+                <option value="Software developer"><option value="Data engineer"><option value="Data analist"><option value="ICT beheerder"><option value="UX designer"><option value="Product manager">
+                <option value="Accountant"><option value="Controller"><option value="Financieel medewerker"><option value="Boekhouder">
+                <option value="Logistiek medewerker"><option value="Inkoper"><option value="Projectmanager"><option value="Operations manager">
+                <option value="Marketing medewerker"><option value="Communicatieadviseur"><option value="Sales medewerker"><option value="Account manager">
+                <option value="Pedagogisch medewerker"><option value="Leerkracht">
+                <option value="Laborant"><option value="Onderzoeker">
+                <option value="Jurist"><option value="Compliance medewerker">
+                <option value="Facility manager"><option value="Teamleider"><option value="Manager">
+              </datalist>
+            </div>
+
+            <div id="edit-salaris" class="bm-edit-form" style="display:none">
+              <div class="bm-form-row">
+                <div class="bm-form-field"><label>Gem. salaris Junior (€)</label><input type="number" placeholder="bijv. 2800" id="inp-sal-junior" oninput="runBenchmark()"></div>
+                <div class="bm-form-field"><label>Gem. salaris Medior (€)</label><input type="number" placeholder="bijv. 3500" id="inp-sal-medior" oninput="runBenchmark()"></div>
+                <div class="bm-form-field"><label>Gem. salaris Senior (€)</label><input type="number" placeholder="bijv. 4200" id="inp-sal-senior" oninput="runBenchmark()"></div>
+              </div>
+            </div>
+            <div class="bm-chart-area" id="chart-salaris">
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">Junior</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-sal-junior-own"></div></div><span class="bm-bar-val" id="val-sal-junior-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:54%" id="bar-sal-junior-mkt"></div></div><span class="bm-bar-val" id="val-sal-junior-mkt">€2.900</span></div>
+                </div>
+                <div class="bm-status" id="status-sal-junior">—</div>
+              </div>
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">Medior</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-sal-medior-own"></div></div><span class="bm-bar-val" id="val-sal-medior-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:68%" id="bar-sal-medior-mkt"></div></div><span class="bm-bar-val" id="val-sal-medior-mkt">€3.650</span></div>
+                </div>
+                <div class="bm-status" id="status-sal-medior">—</div>
+              </div>
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">Senior</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-sal-senior-own"></div></div><span class="bm-bar-val" id="val-sal-senior-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:82%" id="bar-sal-senior-mkt"></div></div><span class="bm-bar-val" id="val-sal-senior-mkt">€4.400</span></div>
+                </div>
+                <div class="bm-status" id="status-sal-senior">—</div>
+              </div>
+            </div>
+
+            <!-- Salarischuis panel -->
+            <div id="salarishuis-panel" style="display:none;border-top:1.5px solid #f3f4f6;margin-top:16px;padding-top:16px">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                <div style="font-size:13px;font-weight:600;color:#1a2340">Eigen salarishuis</div>
+                <label style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:#1a2340;color:white;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">
+                  📂 Bestand uploaden
+                  <input type="file" id="salarishuis-file" accept=".csv,.xlsx,.xls" style="display:none" onchange="handleSalarishuisUpload(event)">
+                </label>
+              </div>
+              <div style="font-size:11px;color:#9ca3af;margin-bottom:12px">CSV of Excel met kolommen: <strong>Functie · Niveau · Salaris</strong> — elke functie wordt gebenchmarkt tegen marktdata</div>
+              <div id="salarishuis-rows">
+                <div style="text-align:center;padding:18px;color:#9ca3af;font-size:12px;border:1.5px dashed #e5e7eb;border-radius:8px">Nog geen salarishuis geüpload</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOK: Secundaire arbeidsvoorwaarden -->
+          <div id="blok-arb" class="bm-blok">
+            <div class="drag-handle" title="Versleep blok"><span></span><span></span><span></span></div>
+            <div class="bm-blok-header">
+              <div class="bm-blok-title">Secundaire arbeidsvoorwaarden</div>
+              <div class="bm-blok-actions">
+                <button class="bm-edit-btn" onclick="toggleEdit('arb')">✏ Eigen data invullen</button>
+              </div>
+            </div>
+            <div id="edit-arb" class="bm-edit-form" style="display:none">
+              <div class="bm-form-row">
+                <div class="bm-form-field"><label>Vakantiedagen</label><input type="number" placeholder="bijv. 25" id="inp-arb-vakantie" oninput="runBenchmark()"></div>
+                <div class="bm-form-field"><label>Thuiswerk dagen/week</label><input type="number" step="0.5" placeholder="bijv. 2" id="inp-arb-thuis" oninput="runBenchmark()"></div>
+                <div class="bm-form-field"><label>Pensioenregeling (%)</label><input type="number" step="0.5" placeholder="bijv. 5" id="inp-arb-pensioen" oninput="runBenchmark()"></div>
+                <div class="bm-form-field"><label>Reiskostenvergoeding (€/km)</label><input type="number" step="0.01" placeholder="bijv. 0.23" id="inp-arb-reis" oninput="runBenchmark()"></div>
+              </div>
+            </div>
+            <div class="bm-chart-area">
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">Vakantiedagen</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-arb-vakantie-own"></div></div><span class="bm-bar-val" id="val-arb-vakantie-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:50%"></div></div><span class="bm-bar-val">25 dagen</span></div>
+                </div>
+                <div class="bm-status" id="status-arb-vakantie">—</div>
+              </div>
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">Thuiswerken</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-arb-thuis-own"></div></div><span class="bm-bar-val" id="val-arb-thuis-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:40%"></div></div><span class="bm-bar-val">2 dgn/week</span></div>
+                </div>
+                <div class="bm-status" id="status-arb-thuis">—</div>
+              </div>
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">Pensioenregeling</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-arb-pensioen-own"></div></div><span class="bm-bar-val" id="val-arb-pensioen-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:50%"></div></div><span class="bm-bar-val">5%</span></div>
+                </div>
+                <div class="bm-status" id="status-arb-pensioen">—</div>
+              </div>
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">Reiskostenvergoeding</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-arb-reis-own"></div></div><span class="bm-bar-val" id="val-arb-reis-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:46%"></div></div><span class="bm-bar-val">€0,23/km</span></div>
+                </div>
+                <div class="bm-status" id="status-arb-reis">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOK: Verloop -->
+          <div id="blok-verloop" class="bm-blok">
+            <div class="drag-handle" title="Versleep blok"><span></span><span></span><span></span></div>
+            <div class="bm-blok-header">
+              <div class="bm-blok-title">Verloop</div>
+              <div class="bm-blok-actions">
+                <button class="bm-edit-btn" onclick="toggleEdit('verloop')">✏ Eigen data invullen</button>
+              </div>
+            </div>
+            <div id="edit-verloop" class="bm-edit-form" style="display:none">
+              <div class="bm-form-row">
+                <div class="bm-form-field"><label>Vrijwillig verloop (%)</label><input type="number" step="0.1" placeholder="bijv. 12" id="inp-vrl-vrijwillig" oninput="runBenchmark()"></div>
+                <div class="bm-form-field"><label>Retentie jaar 1 (%)</label><input type="number" step="0.1" placeholder="bijv. 70" id="inp-vrl-jaar1" oninput="runBenchmark()"></div>
+                <div class="bm-form-field"><label>Gem. diensttijd (jaren)</label><input type="number" step="0.1" placeholder="bijv. 4.2" id="inp-vrl-dienst" oninput="runBenchmark()"></div>
+                <div class="bm-form-field"><label>Promotie binnen 2 jaar (%)</label><input type="number" step="1" placeholder="bijv. 30" id="inp-vrl-promotie" oninput="runBenchmark()"></div>
+              </div>
+            </div>
+            <div class="bm-chart-area">
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">Vrijwillig verloop</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-vrl-vrijwillig-own"></div></div><span class="bm-bar-val" id="val-vrl-vrijwillig-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:60%"></div></div><span class="bm-bar-val">12%</span></div>
+                </div>
+                <div class="bm-status" id="status-vrl-vrijwillig">—</div>
+              </div>
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">Retentie jaar 1</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-vrl-jaar1-own"></div></div><span class="bm-bar-val" id="val-vrl-jaar1-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:74%"></div></div><span class="bm-bar-val">74%</span></div>
+                </div>
+                <div class="bm-status" id="status-vrl-jaar1">—</div>
+              </div>
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">Gem. diensttijd</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-vrl-dienst-own"></div></div><span class="bm-bar-val" id="val-vrl-dienst-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:42%"></div></div><span class="bm-bar-val">4,2 jr</span></div>
+                </div>
+                <div class="bm-status" id="status-vrl-dienst">—</div>
+              </div>
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">Promotie binnen 2 jaar</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-vrl-promotie-own"></div></div><span class="bm-bar-val" id="val-vrl-promotie-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:30%"></div></div><span class="bm-bar-val">30%</span></div>
+                </div>
+                <div class="bm-status" id="status-vrl-promotie">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOK: Leeftijdsopbouw -->
+          <div id="blok-leeftijd" class="bm-blok">
+            <div class="drag-handle" title="Versleep blok"><span></span><span></span><span></span></div>
+            <div class="bm-blok-header">
+              <div class="bm-blok-title">Leeftijdsopbouw</div>
+              <div class="bm-blok-actions">
+                <button class="bm-edit-btn" onclick="toggleEdit('leeftijd')">✏ Eigen data invullen</button>
+              </div>
+            </div>
+            <div id="edit-leeftijd" class="bm-edit-form" style="display:none">
+              <div class="bm-form-row">
+                <div class="bm-form-field"><label>18–24 jaar (%)</label><input type="number" step="0.1" placeholder="bijv. 15" id="inp-lft-18" oninput="runBenchmark()"></div>
+                <div class="bm-form-field"><label>25–34 jaar (%)</label><input type="number" step="0.1" placeholder="bijv. 30" id="inp-lft-25" oninput="runBenchmark()"></div>
+                <div class="bm-form-field"><label>35–44 jaar (%)</label><input type="number" step="0.1" placeholder="bijv. 25" id="inp-lft-35" oninput="runBenchmark()"></div>
+                <div class="bm-form-field"><label>45–54 jaar (%)</label><input type="number" step="0.1" placeholder="bijv. 20" id="inp-lft-45" oninput="runBenchmark()"></div>
+                <div class="bm-form-field"><label>55+ jaar (%)</label><input type="number" step="0.1" placeholder="bijv. 10" id="inp-lft-55" oninput="runBenchmark()"></div>
+              </div>
+            </div>
+            <div class="bm-chart-area">
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">18–24 jaar</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-lft-18-own"></div></div><span class="bm-bar-val" id="val-lft-18-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:18%"></div></div><span class="bm-bar-val">18%</span></div>
+                </div>
+                <div class="bm-status" id="status-lft-18">—</div>
+              </div>
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">25–34 jaar</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-lft-25-own"></div></div><span class="bm-bar-val" id="val-lft-25-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:34%"></div></div><span class="bm-bar-val">34%</span></div>
+                </div>
+                <div class="bm-status" id="status-lft-25">—</div>
+              </div>
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">35–44 jaar</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-lft-35-own"></div></div><span class="bm-bar-val" id="val-lft-35-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:27%"></div></div><span class="bm-bar-val">27%</span></div>
+                </div>
+                <div class="bm-status" id="status-lft-35">—</div>
+              </div>
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">45–54 jaar</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-lft-45-own"></div></div><span class="bm-bar-val" id="val-lft-45-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:14%"></div></div><span class="bm-bar-val">14%</span></div>
+                </div>
+                <div class="bm-status" id="status-lft-45">—</div>
+              </div>
+              <div class="bm-metric-row">
+                <div class="bm-metric-label">55+ jaar</div>
+                <div class="bm-bar-group">
+                  <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:0%" id="bar-lft-55-own"></div></div><span class="bm-bar-val" id="val-lft-55-own">—</span></div>
+                  <div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:7%"></div></div><span class="bm-bar-val">7%</span></div>
+                </div>
+                <div class="bm-status" id="status-lft-55">—</div>
+              </div>
+            </div>
+          </div>
+
+          </div><!-- /bm-blokken-container -->
+
+          <!-- EXPORT BAR -->
+          <div class="pdf-bar">
+            <span class="pdf-note">Exporteer de huidige benchmark-weergave</span>
+            <button class="pdf-btn" onclick="exportPDF()" style="background:#1a2340">⬇ Exporteer als PDF</button>
+            <button class="pdf-btn" onclick="exportExcel()" style="background:#1D6F42">⬇ Exporteer als Excel</button>
+          </div>
+
+          <!-- BENCHMARK TOUR -->
+          <div id="bm-tour" style="display:none">
+            <div id="bm-tour-spotlight"></div>
+            <div id="bm-tour-popup" role="dialog" aria-labelledby="bm-tour-title">
+              <div class="bm-tour-progress" id="bm-tour-progress">1 / 5</div>
+              <div class="bm-tour-title" id="bm-tour-title"></div>
+              <div class="bm-tour-text" id="bm-tour-text"></div>
+              <div class="bm-tour-actions">
+                <button class="bm-tour-skip" id="bm-tour-skip" onclick="closeBenchmarkTour()">Overslaan</button>
+                <button class="bm-tour-btn" id="bm-tour-btn" onclick="nextBenchmarkTour()">Volgende</button>
+              </div>
+              <div class="bm-tour-arrow" id="bm-tour-arrow"></div>
+            </div>
+          </div>
+
+        </div><!-- /page-benchmark -->
+
+        <!-- PAGE: retentie -->
+        <div id="page-retentie" style="display:none">
+
+          <!-- Paginaheader -->
+          <div style="background:white;border-radius:12px;border:1px solid #ebebeb;padding:18px 22px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;animation:fadeUp .3s ease">
+            <div>
+              <div style="font-size:16px;font-weight:700;margin-bottom:2px">Retentie &amp; Interne Mobiliteit</div>
+              <div style="font-size:12px;color:#9ca3af">Signaleringsscherm · Verpleegkundige · Bijgewerkt april 2026</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:12px;color:#6b7280">Focusgroep:</span>
+              <select style="height:34px;padding:0 10px;border:1px solid #e0e0e0;border-radius:7px;font-size:13px;font-family:inherit;color:#1a2340;background:white;cursor:pointer">
+                <option>Alle afdelingen</option>
+                <option>ICT</option>
+                <option>Zorg</option>
+                <option>Finance</option>
+                <option>Operations</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ===== TOTAAL OVERZICHT ===== -->
+          <div id="retentie-view-simple">
+
+          <!-- KPI row -->
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px">
+            <div style="background:white;border-radius:12px;border:1px solid #ebebeb;padding:18px;position:relative;overflow:hidden;animation:fadeUp .3s ease">
+              <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#C8102E"></div>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;font-weight:500;margin-bottom:8px">Verlooprisico</div>
+              <div style="font-size:36px;font-weight:700;line-height:1;color:#C8102E">18<span style="font-size:16px;color:#9ca3af;font-weight:400">%</span></div>
+              <div style="margin-top:8px;display:inline-flex;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:#fff5f5;color:#C8102E">↑ hoog · norm 12%</div>
+              <div style="font-size:11px;color:#9ca3af;margin-top:6px">Vrijwillig verloop afgelopen 12 mnd</div>
+            </div>
+            <div style="background:white;border-radius:12px;border:1px solid #ebebeb;padding:18px;position:relative;overflow:hidden;animation:fadeUp .3s ease">
+              <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#f59e0b"></div>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;font-weight:500;margin-bottom:8px">Latente zoekactiviteit</div>
+              <div style="font-size:36px;font-weight:700;line-height:1;color:#f59e0b">41<span style="font-size:16px;color:#9ca3af;font-weight:400">%</span></div>
+              <div style="margin-top:8px;display:inline-flex;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:#fefce8;color:#f59e0b">⚠ open voor een beter aanbod</div>
+              <div style="font-size:11px;color:#9ca3af;margin-top:6px">Medewerkers die intern willen bewegen</div>
+            </div>
+            <div style="background:white;border-radius:12px;border:1px solid #ebebeb;padding:18px;position:relative;overflow:hidden;animation:fadeUp .3s ease">
+              <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#3b82f6"></div>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;font-weight:500;margin-bottom:8px">Gem. functieduur</div>
+              <div style="font-size:36px;font-weight:700;line-height:1;color:#1a2340">3,2<span style="font-size:16px;color:#9ca3af;font-weight:400"> jr</span></div>
+              <div style="margin-top:8px;display:inline-flex;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:#fff5f5;color:#C8102E">↓ onder benchmark (4,2 jr)</div>
+              <div style="font-size:11px;color:#9ca3af;margin-top:6px">Gemiddelde tijd in huidige functie</div>
+            </div>
+          </div>
+
+          <!-- Heatmap: Verlooprisico per vakgebied -->
+          <div class="bm-blok" style="margin-bottom:14px">
+            <div class="bm-blok-header">
+              <div class="bm-blok-title">Verlooprisico per vakgebied</div>
+              <div style="font-size:12px;color:#6b7280;display:flex;align-items:center;gap:14px">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#ecfdf5;border:1px solid #10b981;margin-right:4px"></span>Laag (&lt;10%)</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#fefce8;border:1px solid #f59e0b;margin-right:4px"></span>Matig (10–20%)</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#fff5f5;border:1px solid #C8102E;margin-right:4px"></span>Hoog (&gt;20%)</span>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+              <div style="background:#fff5f5;border:1.5px solid #C8102E;border-radius:10px;padding:14px 16px">
+                <div style="font-size:12px;font-weight:700;color:#1a2340;margin-bottom:4px">ICT-functies</div>
+                <div style="font-size:28px;font-weight:700;color:#C8102E;line-height:1">28<span style="font-size:13px;font-weight:400;color:#9ca3af">%</span></div>
+                <div style="font-size:11px;color:#6b7280;margin-top:4px">↑ +6% t.o.v. vorig jaar</div>
+                <div style="margin-top:8px;height:4px;background:#f0f0f0;border-radius:2px"><div style="width:28%;height:100%;background:#C8102E;border-radius:2px"></div></div>
+              </div>
+              <div style="background:#fff5f5;border:1.5px solid #C8102E;border-radius:10px;padding:14px 16px">
+                <div style="font-size:12px;font-weight:700;color:#1a2340;margin-bottom:4px">Zorgprofessionals</div>
+                <div style="font-size:28px;font-weight:700;color:#C8102E;line-height:1">24<span style="font-size:13px;font-weight:400;color:#9ca3af">%</span></div>
+                <div style="font-size:11px;color:#6b7280;margin-top:4px">↑ +3% t.o.v. vorig jaar</div>
+                <div style="margin-top:8px;height:4px;background:#f0f0f0;border-radius:2px"><div style="width:24%;height:100%;background:#C8102E;border-radius:2px"></div></div>
+              </div>
+              <div style="background:#fefce8;border:1.5px solid #f59e0b;border-radius:10px;padding:14px 16px">
+                <div style="font-size:12px;font-weight:700;color:#1a2340;margin-bottom:4px">Commerciële functies</div>
+                <div style="font-size:28px;font-weight:700;color:#f59e0b;line-height:1">21<span style="font-size:13px;font-weight:400;color:#9ca3af">%</span></div>
+                <div style="font-size:11px;color:#6b7280;margin-top:4px">→ stabiel</div>
+                <div style="margin-top:8px;height:4px;background:#f0f0f0;border-radius:2px"><div style="width:21%;height:100%;background:#f59e0b;border-radius:2px"></div></div>
+              </div>
+              <div style="background:#fefce8;border:1.5px solid #f59e0b;border-radius:10px;padding:14px 16px">
+                <div style="font-size:12px;font-weight:700;color:#1a2340;margin-bottom:4px">Operations & Logistiek</div>
+                <div style="font-size:28px;font-weight:700;color:#f59e0b;line-height:1">19<span style="font-size:13px;font-weight:400;color:#9ca3af">%</span></div>
+                <div style="font-size:11px;color:#6b7280;margin-top:4px">↓ -2% t.o.v. vorig jaar</div>
+                <div style="margin-top:8px;height:4px;background:#f0f0f0;border-radius:2px"><div style="width:19%;height:100%;background:#f59e0b;border-radius:2px"></div></div>
+              </div>
+              <div style="background:#fefce8;border:1.5px solid #f59e0b;border-radius:10px;padding:14px 16px">
+                <div style="font-size:12px;font-weight:700;color:#1a2340;margin-bottom:4px">Finance & Control</div>
+                <div style="font-size:28px;font-weight:700;color:#f59e0b;line-height:1">16<span style="font-size:13px;font-weight:400;color:#9ca3af">%</span></div>
+                <div style="font-size:11px;color:#6b7280;margin-top:4px">↓ -1% t.o.v. vorig jaar</div>
+                <div style="margin-top:8px;height:4px;background:#f0f0f0;border-radius:2px"><div style="width:16%;height:100%;background:#f59e0b;border-radius:2px"></div></div>
+              </div>
+              <div style="background:#ecfdf5;border:1.5px solid #10b981;border-radius:10px;padding:14px 16px">
+                <div style="font-size:12px;font-weight:700;color:#1a2340;margin-bottom:4px">Marketing & Comm.</div>
+                <div style="font-size:28px;font-weight:700;color:#10b981;line-height:1">10<span style="font-size:13px;font-weight:400;color:#9ca3af">%</span></div>
+                <div style="font-size:11px;color:#6b7280;margin-top:4px">↓ -4% t.o.v. vorig jaar</div>
+                <div style="margin-top:8px;height:4px;background:#f0f0f0;border-radius:2px"><div style="width:10%;height:100%;background:#10b981;border-radius:2px"></div></div>
+              </div>
+              <div style="background:#ecfdf5;border:1.5px solid #10b981;border-radius:10px;padding:14px 16px">
+                <div style="font-size:12px;font-weight:700;color:#1a2340;margin-bottom:4px">HR & People</div>
+                <div style="font-size:28px;font-weight:700;color:#10b981;line-height:1">8<span style="font-size:13px;font-weight:400;color:#9ca3af">%</span></div>
+                <div style="font-size:11px;color:#6b7280;margin-top:4px">↓ -2% t.o.v. vorig jaar</div>
+                <div style="margin-top:8px;height:4px;background:#f0f0f0;border-radius:2px"><div style="width:8%;height:100%;background:#10b981;border-radius:2px"></div></div>
+              </div>
+              <div style="background:#ecfdf5;border:1.5px solid #10b981;border-radius:10px;padding:14px 16px">
+                <div style="font-size:12px;font-weight:700;color:#1a2340;margin-bottom:4px">Leren & Ontwikkeling</div>
+                <div style="font-size:28px;font-weight:700;color:#10b981;line-height:1">6<span style="font-size:13px;font-weight:400;color:#9ca3af">%</span></div>
+                <div style="font-size:11px;color:#6b7280;margin-top:4px">→ stabiel</div>
+                <div style="margin-top:8px;height:4px;background:#f0f0f0;border-radius:2px"><div style="width:6%;height:100%;background:#10b981;border-radius:2px"></div></div>
+              </div>
+            </div>
+          </div>
+
+          </div><!-- /retentie-view-simple -->
+
+          <!-- ===== GEDETAILLEERD OVERZICHT ===== -->
+          <div id="retentie-view-detailed" style="display:none">
+
+          <!-- Latente zoekactiviteit + Pullfactoren -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+            <div class="bm-blok" style="margin-bottom:0">
+              <div class="bm-blok-header">
+                <div class="bm-blok-title">Latente zoekactiviteit per vakgebied</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                  <span style="width:110px;color:#4b5563;flex-shrink:0;font-size:12px">ICT-functies</span>
+                  <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:52%;height:100%;background:#C8102E;border-radius:4px"></div></div>
+                  <span style="font-weight:600;min-width:36px;text-align:right;color:#C8102E">52%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                  <span style="width:110px;color:#4b5563;flex-shrink:0;font-size:12px">Zorgprofessionals</span>
+                  <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:47%;height:100%;background:#C8102E;border-radius:4px"></div></div>
+                  <span style="font-weight:600;min-width:36px;text-align:right;color:#C8102E">47%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                  <span style="width:110px;color:#4b5563;flex-shrink:0;font-size:12px">Commerciële functies</span>
+                  <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:38%;height:100%;background:#f59e0b;border-radius:4px"></div></div>
+                  <span style="font-weight:600;min-width:36px;text-align:right;color:#f59e0b">38%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                  <span style="width:110px;color:#4b5563;flex-shrink:0;font-size:12px">Operations & Logistiek</span>
+                  <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:34%;height:100%;background:#f59e0b;border-radius:4px"></div></div>
+                  <span style="font-weight:600;min-width:36px;text-align:right;color:#f59e0b">34%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                  <span style="width:110px;color:#4b5563;flex-shrink:0;font-size:12px">Finance & Control</span>
+                  <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:29%;height:100%;background:#f59e0b;border-radius:4px"></div></div>
+                  <span style="font-weight:600;min-width:36px;text-align:right;color:#f59e0b">29%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                  <span style="width:110px;color:#4b5563;flex-shrink:0;font-size:12px">Marketing & Comm.</span>
+                  <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:21%;height:100%;background:#10b981;border-radius:4px"></div></div>
+                  <span style="font-weight:600;min-width:36px;text-align:right;color:#10b981">21%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                  <span style="width:110px;color:#4b5563;flex-shrink:0;font-size:12px">HR & People</span>
+                  <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:14%;height:100%;background:#10b981;border-radius:4px"></div></div>
+                  <span style="font-weight:600;min-width:36px;text-align:right;color:#10b981">14%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bm-blok" style="margin-bottom:0">
+              <div class="bm-blok-header">
+                <div class="bm-blok-title">Waarom medewerkers willen bewegen</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="background:#f9fafb;border-radius:8px;padding:10px 12px">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+                    <span style="font-size:13px;font-weight:600;color:#1a2340">Meer ontwikkelmogelijkheden</span>
+                    <span style="font-size:12px;font-weight:700;color:#C8102E">68%</span>
+                  </div>
+                  <div style="height:5px;background:#f0f0f0;border-radius:3px"><div style="width:68%;height:100%;background:#C8102E;border-radius:3px"></div></div>
+                </div>
+                <div style="background:#f9fafb;border-radius:8px;padding:10px 12px">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+                    <span style="font-size:13px;font-weight:600;color:#1a2340">Betere work-life balance</span>
+                    <span style="font-size:12px;font-weight:700;color:#f59e0b">54%</span>
+                  </div>
+                  <div style="height:5px;background:#f0f0f0;border-radius:3px"><div style="width:54%;height:100%;background:#f59e0b;border-radius:3px"></div></div>
+                </div>
+                <div style="background:#f9fafb;border-radius:8px;padding:10px 12px">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+                    <span style="font-size:13px;font-weight:600;color:#1a2340">Hoger salaris</span>
+                    <span style="font-size:12px;font-weight:700;color:#f59e0b">49%</span>
+                  </div>
+                  <div style="height:5px;background:#f0f0f0;border-radius:3px"><div style="width:49%;height:100%;background:#f59e0b;border-radius:3px"></div></div>
+                </div>
+                <div style="background:#f9fafb;border-radius:8px;padding:10px 12px">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+                    <span style="font-size:13px;font-weight:600;color:#1a2340">Andere leidinggevende</span>
+                    <span style="font-size:12px;font-weight:700;color:#1a2340">38%</span>
+                  </div>
+                  <div style="height:5px;background:#f0f0f0;border-radius:3px"><div style="width:38%;height:100%;background:#1a2340;border-radius:3px"></div></div>
+                </div>
+                <div style="background:#f9fafb;border-radius:8px;padding:10px 12px">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+                    <span style="font-size:13px;font-weight:600;color:#1a2340">Nieuw vakgebied verkennen</span>
+                    <span style="font-size:12px;font-weight:700;color:#1a2340">31%</span>
+                  </div>
+                  <div style="height:5px;background:#f0f0f0;border-radius:3px"><div style="width:31%;height:100%;background:#1a2340;border-radius:3px"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Uitstroompatronen + Interne journey signalen -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+            <div class="bm-blok" style="margin-bottom:0">
+              <div class="bm-blok-header">
+                <div class="bm-blok-title">Actief zoekgedrag per ervaringsniveau</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                  <span style="width:80px;color:#4b5563;flex-shrink:0;font-size:12px">0–1 jr</span>
+                  <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:68%;height:100%;background:#C8102E;border-radius:4px"></div></div>
+                  <span style="font-weight:600;min-width:32px;text-align:right">68%</span>
+                  <span style="font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;background:#fff5f5;color:#C8102E;white-space:nowrap">Zeer hoog</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                  <span style="width:80px;color:#4b5563;flex-shrink:0;font-size:12px">1–3 jr</span>
+                  <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:54%;height:100%;background:#C8102E;border-radius:4px"></div></div>
+                  <span style="font-weight:600;min-width:32px;text-align:right">54%</span>
+                  <span style="font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;background:#fff5f5;color:#C8102E;white-space:nowrap">Hoog</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                  <span style="width:80px;color:#4b5563;flex-shrink:0;font-size:12px">3–7 jr</span>
+                  <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:38%;height:100%;background:#f59e0b;border-radius:4px"></div></div>
+                  <span style="font-weight:600;min-width:32px;text-align:right">38%</span>
+                  <span style="font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;background:#fefce8;color:#f59e0b;white-space:nowrap">Matig</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                  <span style="width:80px;color:#4b5563;flex-shrink:0;font-size:12px">7–15 jr</span>
+                  <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:22%;height:100%;background:#10b981;border-radius:4px"></div></div>
+                  <span style="font-weight:600;min-width:32px;text-align:right">22%</span>
+                  <span style="font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;background:#ecfdf5;color:#10b981;white-space:nowrap">Laag</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                  <span style="width:80px;color:#4b5563;flex-shrink:0;font-size:12px">15+ jr</span>
+                  <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:11%;height:100%;background:#10b981;border-radius:4px"></div></div>
+                  <span style="font-weight:600;min-width:32px;text-align:right">11%</span>
+                  <span style="font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;background:#ecfdf5;color:#10b981;white-space:nowrap">Laag</span>
+                </div>
+              </div>
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid #f5f5f5;font-size:12px;color:#6b7280;line-height:1.5">
+                💡 <strong style="color:#1a2340">Inzicht:</strong> Medewerkers met 1–3 jaar werkervaring zoeken het actiefst naar nieuwe banen. Met 15+ jaar ervaring daalt dit naar 11%.
+              </div>
+            </div>
+
+            <div class="bm-blok" style="margin-bottom:0">
+              <div class="bm-blok-header">
+                <div class="bm-blok-title">Signalen van de markt</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px">
+                <div style="background:#fff5f5;border-radius:8px;padding:10px 12px;display:flex;align-items:flex-start;gap:10px">
+                  <div style="width:8px;height:8px;border-radius:50%;background:#C8102E;margin-top:3px;flex-shrink:0"></div>
+                  <div>
+                    <div style="font-size:13px;font-weight:600;color:#1a2340">Interne sollicitaties duren gemiddeld 2× langer</div>
+                    <div style="font-size:12px;color:#6b7280;margin-top:2px">Doorlooptijd intern: 34 dagen vs. extern: 17 dagen</div>
+                  </div>
+                </div>
+                <div style="background:#fff5f5;border-radius:8px;padding:10px 12px;display:flex;align-items:flex-start;gap:10px">
+                  <div style="width:8px;height:8px;border-radius:50%;background:#C8102E;margin-top:3px;flex-shrink:0"></div>
+                  <div>
+                    <div style="font-size:13px;font-weight:600;color:#1a2340">Hiring managers blokkeren 29% van interne kandidaten</div>
+                    <div style="font-size:12px;color:#6b7280;margin-top:2px">Talent wordt vastgehouden op afdelingsniveau</div>
+                  </div>
+                </div>
+                <div style="background:#fefce8;border-radius:8px;padding:10px 12px;display:flex;align-items:flex-start;gap:10px">
+                  <div style="width:8px;height:8px;border-radius:50%;background:#f59e0b;margin-top:3px;flex-shrink:0"></div>
+                  <div>
+                    <div style="font-size:13px;font-weight:600;color:#1a2340">Medewerkers missen zicht op interne kansen</div>
+                    <div style="font-size:12px;color:#6b7280;margin-top:2px">61% ontdekt vacatures niet via intern kanaal</div>
+                  </div>
+                </div>
+                <div style="background:#fefce8;border-radius:8px;padding:10px 12px;display:flex;align-items:flex-start;gap:10px">
+                  <div style="width:8px;height:8px;border-radius:50%;background:#f59e0b;margin-top:3px;flex-shrink:0"></div>
+                  <div>
+                    <div style="font-size:13px;font-weight:600;color:#1a2340">L&amp;D wordt te laat betrokken</div>
+                    <div style="font-size:12px;color:#6b7280;margin-top:2px">Gemiddeld pas na 6 maanden ná signalering</div>
+                  </div>
+                </div>
+                <div style="background:#f0fdf4;border-radius:8px;padding:10px 12px;display:flex;align-items:flex-start;gap:10px">
+                  <div style="width:8px;height:8px;border-radius:50%;background:#10b981;margin-top:3px;flex-shrink:0"></div>
+                  <div>
+                    <div style="font-size:13px;font-weight:600;color:#1a2340">Interne promoties stijgen licht (+4%)</div>
+                    <div style="font-size:12px;color:#6b7280;margin-top:2px">30% van senior-vacatures ingevuld via intern traject</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Aanbevelingen -->
+          <div class="bm-blok">
+            <div class="bm-blok-header">
+              <div class="bm-blok-title">Aanbevolen acties</div>
+              <span style="font-size:12px;color:#9ca3af">Op basis van Giant arbeidsmarktdata</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div style="border:1px solid #ebebeb;border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
+                <div style="width:32px;height:32px;border-radius:8px;background:#fff5f5;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🎯</div>
+                <div>
+                  <div style="font-size:13px;font-weight:600;color:#1a2340;margin-bottom:3px">Gedeelde KPI's invoeren</div>
+                  <div style="font-size:12px;color:#6b7280;line-height:1.5">Prioriteer retentie boven externe instroom. Koppel HR- en recruitmentdoelstellingen aan elkaar.</div>
+                </div>
+              </div>
+              <div style="border:1px solid #ebebeb;border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
+                <div style="width:32px;height:32px;border-radius:8px;background:#fefce8;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">📚</div>
+                <div>
+                  <div style="font-size:13px;font-weight:600;color:#1a2340;margin-bottom:3px">L&amp;D vroeg betrekken</div>
+                  <div style="font-size:12px;color:#6b7280;line-height:1.5">Van reactief naar proactief: L&amp;D inzetten bij eerste verloopsignalen, niet pas achteraf.</div>
+                </div>
+              </div>
+              <div style="border:1px solid #ebebeb;border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
+                <div style="width:32px;height:32px;border-radius:8px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🔍</div>
+                <div>
+                  <div style="font-size:13px;font-weight:600;color:#1a2340;margin-bottom:3px">Interne journey meten</div>
+                  <div style="font-size:12px;color:#6b7280;line-height:1.5">Breng frictiepunten in kaart: doorlooptijd, zichtbaarheid van vacatures, terugkoppeling.</div>
+                </div>
+              </div>
+              <div style="border:1px solid #ebebeb;border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
+                <div style="width:32px;height:32px;border-radius:8px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">📊</div>
+                <div>
+                  <div style="font-size:13px;font-weight:600;color:#1a2340;margin-bottom:3px">Data per doelgroep verzamelen</div>
+                  <div style="font-size:12px;color:#6b7280;line-height:1.5">Meet uitstroom, doorlooptijd en tevredenheid per functiegroep — niet alleen organisatiebreed.</div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:14px;padding:12px 14px;background:#f9fafb;border-radius:8px;border-left:3px solid #C8102E;font-size:13px;color:#1a2340;line-height:1.6">
+              <strong>"Behoud van talent begint niet bij werving. Het begint bij aandacht intern."</strong>
+              <span style="color:#6b7280"> — Esther Klip, Intelligence Group</span>
+            </div>
+          </div>
+
+          </div><!-- /retentie-view-detailed -->
+
+        </div><!-- /page-retentie -->
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function checkRole() {
+  const v = document.getElementById('roleSelect').value;
+  const btn = document.getElementById('enterBtn');
+  btn.classList.toggle('off', !v);
+}
+
+function enterDashboard() {
+  const role = document.getElementById('roleSelect').value;
+  if (!role) return;
+  const isHR = role === 'hr';
+
+  // Role chip
+  document.getElementById('role-chip').textContent = isHR ? 'HR Manager' : 'Recruiter';
+  document.getElementById('ctx-label').textContent = isHR ? 'HR Dashboard' : 'Campagne Manager';
+
+  // HR-only nav items
+  document.getElementById('nav-retentie').style.display = isHR ? 'flex' : 'none';
+  document.getElementById('nav-benchmark').style.display = isHR ? 'flex' : 'none';
+  document.getElementById('nav-salaris').style.display = isHR ? 'flex' : 'none';
+
+  // HR-only cards
+  document.getElementById('card-salary').style.display = isHR ? 'block' : 'none';
+  document.getElementById('kpi-verloop').style.display = isHR ? 'block' : 'none';
+
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+}
+
+function setView(v) {
+  const s = document.getElementById('view-simple');
+  const d = document.getElementById('view-detailed');
+  const btns = document.querySelectorAll('.vt-btn');
+  if (v === 'simple') {
+    s.style.display = 'block'; d.style.display = 'none';
+    btns[0].classList.add('active'); btns[1].classList.remove('active');
+  } else {
+    s.style.display = 'none'; d.style.display = 'block';
+    btns[0].classList.remove('active'); btns[1].classList.add('active');
+  }
+}
+
+function showPage(page) {
+  document.getElementById('page-samenvatting').style.display = page === 'samenvatting' ? 'block' : 'none';
+  document.getElementById('page-benchmark').style.display = page === 'benchmark' ? 'block' : 'none';
+  // Show/hide main toggle bar
+  const mainToggle = document.getElementById('main-toggle-bar');
+  if (mainToggle) mainToggle.style.display = page === 'samenvatting' ? 'flex' : 'none';
+  if (page === 'benchmark') setTimeout(initDrag, 100);
+  // update active nav
+  document.querySelectorAll('.ni').forEach(el => el.classList.remove('active'));
+  if (page === 'benchmark') document.getElementById('nav-benchmark').classList.add('active');
+  else document.querySelectorAll('.ni')[0].classList.add('active');
+  // Auto-start tour bij eerste bezoek aan benchmark-pagina
+  if (page === 'benchmark') {
+    try {
+      if (!localStorage.getItem('bm-tour-seen') && typeof startBenchmarkTour === 'function') {
+        localStorage.setItem('bm-tour-seen', '1');
+        setTimeout(startBenchmarkTour, 450);
+      }
+    } catch(e) { /* localStorage niet beschikbaar */ }
+  }
+}
+
+function setBmView(mode) {
+  const blokken = document.getElementById('bm-blokken-container');
+  const simple = document.getElementById('bm-btn-simple');
+  const detailed = document.getElementById('bm-btn-detailed');
+  simple.classList.toggle('active', mode === 'simple');
+  detailed.classList.toggle('active', mode === 'detailed');
+
+  // In simple mode: show only charts, hide text tables; detailed: show text, hide charts
+  document.querySelectorAll('.bm-chart-area').forEach(el => {
+    el.style.display = mode === 'simple' ? 'block' : 'none';
+  });
+  document.querySelectorAll('.bm-detailed-table').forEach(el => {
+    el.style.display = mode === 'detailed' ? 'block' : 'none';
+  });
+  // If no detailed tables yet, build them on first switch
+  if (mode === 'detailed') buildDetailedTables();
+}
+
+function buildDetailedTables() {
+  const blokken = document.querySelectorAll('.bm-blok');
+  blokken.forEach(blok => {
+    if (blok.querySelector('.bm-detailed-table')) return; // already built
+    const chartArea = blok.querySelector('.bm-chart-area');
+    if (!chartArea) return;
+    const rows = chartArea.querySelectorAll('.bm-metric-row');
+    let tableHTML = '<div class="bm-detailed-table"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="text-align:left;padding:7px 0;color:#9ca3af;font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #f0f0f0">Metric</th><th style="text-align:right;padding:7px 0;color:#9ca3af;font-weight:500;font-size:11px;text-transform:uppercase;border-bottom:1px solid #f0f0f0">Jouw score</th><th style="text-align:right;padding:7px 0;color:#9ca3af;font-weight:500;font-size:11px;text-transform:uppercase;border-bottom:1px solid #f0f0f0">Marktgemiddelde</th><th style="text-align:right;padding:7px 0;color:#9ca3af;font-weight:500;font-size:11px;text-transform:uppercase;border-bottom:1px solid #f0f0f0">Status</th></tr></thead><tbody>';
+    rows.forEach(row => {
+      const label = row.querySelector('.bm-metric-label')?.textContent || '';
+      const ownVal = row.querySelector('.bm-bar-row:first-child .bm-bar-val')?.textContent || '—';
+      const mktVal = row.querySelector('.bm-bar-row:last-child .bm-bar-val')?.textContent || '—';
+      const status = row.querySelector('.bm-status')?.innerHTML || '—';
+      tableHTML += '<tr><td style="padding:10px 0;border-bottom:1px solid #f8f8f8;font-weight:500;color:#1a2340">'+label+'</td><td style="text-align:right;padding:10px 0;border-bottom:1px solid #f8f8f8;font-weight:700;color:#C8102E">'+ownVal+'</td><td style="text-align:right;padding:10px 0;border-bottom:1px solid #f8f8f8;color:#6b7280">'+mktVal+'</td><td style="text-align:right;padding:10px 0;border-bottom:1px solid #f8f8f8">'+status+'</td></tr>';
+    });
+    tableHTML += '</tbody></table></div>';
+    blok.insertAdjacentHTML('beforeend', tableHTML);
+  });
+}
+
+function toggleBlock(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function toggleEdit(key) {
+  const el = document.getElementById('edit-' + key);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function getStatus(own, market, higherIsBetter) {
+  if (own === null || own === undefined || own === '') return '<span class="bm-pill neutral">—</span>';
+  const ratio = own / market;
+  if (higherIsBetter) {
+    if (ratio >= 1.05) return '<span class="bm-pill good">↑ boven markt</span>';
+    if (ratio >= 0.95) return '<span class="bm-pill neutral">≈ marktconform</span>';
+    return '<span class="bm-pill bad">↓ onder markt</span>';
+  } else {
+    if (ratio <= 0.95) return '<span class="bm-pill good">✓ onder markt</span>';
+    if (ratio <= 1.05) return '<span class="bm-pill neutral">≈ marktconform</span>';
+    return '<span class="bm-pill warn">↑ boven markt</span>';
+  }
+}
+
+function setBar(barId, valId, statusId, value, market, maxVal, higherIsBetter, prefix, suffix) {
+  const bar = document.getElementById(barId);
+  const val = document.getElementById(valId);
+  const status = document.getElementById(statusId);
+  if (!bar || value === '' || value === null) return;
+  const pct = Math.min((parseFloat(value) / maxVal) * 100, 100);
+  bar.style.width = pct + '%';
+  val.textContent = prefix + parseFloat(value).toLocaleString('nl-NL') + suffix;
+  if (status) status.innerHTML = getStatus(parseFloat(value), market, higherIsBetter);
+}
+
+function runBenchmark() {
+  // Verzuim (lower is better, max scale 10%)
+  const vk = document.getElementById('inp-verzuim-kort')?.value;
+  const vl = document.getElementById('inp-verzuim-lang')?.value;
+  const vt = document.getElementById('inp-verzuim-totaal')?.value;
+  const vf = document.getElementById('inp-verzuim-freq')?.value;
+  setBar('bar-verzuim-kort-own','val-verzuim-kort-own','status-verzuim-kort', vk, 3.2, 10, false, '', '%');
+  setBar('bar-verzuim-lang-own','val-verzuim-lang-own','status-verzuim-lang', vl, 1.8, 10, false, '', '%');
+  setBar('bar-verzuim-totaal-own','val-verzuim-totaal-own','status-verzuim-totaal', vt, 5.0, 10, false, '', '%');
+  setBar('bar-verzuim-freq-own','val-verzuim-freq-own','status-verzuim-freq', vf, 1.4, 5, false, '', 'x');
+
+  // Salaris (higher is better, max scale 6000)
+  const sj = document.getElementById('inp-sal-junior')?.value;
+  const sm = document.getElementById('inp-sal-medior')?.value;
+  const ss = document.getElementById('inp-sal-senior')?.value;
+  setBar('bar-sal-junior-own','val-sal-junior-own','status-sal-junior', sj, currentSalaryMarket[0], 6000, true, '€', '');
+  setBar('bar-sal-medior-own','val-sal-medior-own','status-sal-medior', sm, currentSalaryMarket[1], 6000, true, '€', '');
+  setBar('bar-sal-senior-own','val-sal-senior-own','status-sal-senior', ss, currentSalaryMarket[2], 6000, true, '€', '');
+
+  // Arbeidsvoorwaarden
+  const av = document.getElementById('inp-arb-vakantie')?.value;
+  const at = document.getElementById('inp-arb-thuis')?.value;
+  const ap = document.getElementById('inp-arb-pensioen')?.value;
+  const ar = document.getElementById('inp-arb-reis')?.value;
+  setBar('bar-arb-vakantie-own','val-arb-vakantie-own','status-arb-vakantie', av, 25, 50, true, '', ' dgn');
+  setBar('bar-arb-thuis-own','val-arb-thuis-own','status-arb-thuis', at, 2, 5, true, '', ' dgn/wk');
+  setBar('bar-arb-pensioen-own','val-arb-pensioen-own','status-arb-pensioen', ap, 5, 15, true, '', '%');
+  setBar('bar-arb-reis-own','val-arb-reis-own','status-arb-reis', ar, 0.23, 0.5, true, '€', '/km');
+
+  // Verloop
+  const vvv = document.getElementById('inp-vrl-vrijwillig')?.value;
+  const vj1 = document.getElementById('inp-vrl-jaar1')?.value;
+  const vd = document.getElementById('inp-vrl-dienst')?.value;
+  const vp = document.getElementById('inp-vrl-promotie')?.value;
+  setBar('bar-vrl-vrijwillig-own','val-vrl-vrijwillig-own','status-vrl-vrijwillig', vvv, 12, 30, false, '', '%');
+  setBar('bar-vrl-jaar1-own','val-vrl-jaar1-own','status-vrl-jaar1', vj1, 74, 100, true, '', '%');
+  setBar('bar-vrl-dienst-own','val-vrl-dienst-own','status-vrl-dienst', vd, 4.2, 15, true, '', ' jr');
+  setBar('bar-vrl-promotie-own','val-vrl-promotie-own','status-vrl-promotie', vp, 30, 100, true, '', '%');
+
+  // Leeftijd
+  const l18 = document.getElementById('inp-lft-18')?.value;
+  const l25 = document.getElementById('inp-lft-25')?.value;
+  const l35 = document.getElementById('inp-lft-35')?.value;
+  const l45 = document.getElementById('inp-lft-45')?.value;
+  const l55 = document.getElementById('inp-lft-55')?.value;
+  setBar('bar-lft-18-own','val-lft-18-own','status-lft-18', l18, 18, 100, null, '', '%');
+  setBar('bar-lft-25-own','val-lft-25-own','status-lft-25', l25, 34, 100, null, '', '%');
+  setBar('bar-lft-35-own','val-lft-35-own','status-lft-35', l35, 27, 100, null, '', '%');
+  setBar('bar-lft-45-own','val-lft-45-own','status-lft-45', l45, 14, 100, null, '', '%');
+  setBar('bar-lft-55-own','val-lft-55-own','status-lft-55', l55, 7, 100, null, '', '%');
+}
+
+
+// ── SEGMENTATIE reactive market values ──
+const marketData = {
+  'Zorg & Welzijn': { verzuim: [4.1, 2.2, 6.3, 1.6], salaris: [2700, 3400, 4200, 5000], verloop: [18, 68, 3.8, 25] },
+  'Financiële diensten': { verzuim: [2.8, 1.4, 4.2, 1.2], salaris: [3200, 4100, 5200, 6400], verloop: [10, 80, 5.2, 35] },
+  'Kinderopvang': { verzuim: [3.5, 1.9, 5.4, 1.5], salaris: [2400, 3000, 3600, 4200], verloop: [22, 62, 3.1, 20] },
+  'IT & Technologie': { verzuim: [1.8, 0.9, 2.7, 0.9], salaris: [3600, 4800, 6200, 8000], verloop: [14, 76, 4.0, 40] },
+  'Productie & Industrie': { verzuim: [3.8, 2.1, 5.9, 1.7], salaris: [2600, 3300, 4000, 4800], verloop: [16, 72, 4.5, 28] },
+  'Overheid': { verzuim: [4.5, 2.8, 7.3, 1.8], salaris: [2900, 3700, 4600, 5500], verloop: [8, 85, 6.1, 22] },
+  'Retail': { verzuim: [3.2, 1.6, 4.8, 2.1], salaris: [2200, 2800, 3400, 4000], verloop: [24, 58, 2.8, 18] }
+};
+
+const regionMod = { 'Noord-Holland': 1.08, 'Zuid-Holland': 1.05, 'Gelderland': 0.96, 'Noord-Brabant': 0.98, 'Utrecht': 1.06, 'Overijssel': 0.94, 'Heel Nederland': 1.0 };
+const sizeMod = { 'Alle groottes': 1.0, 'Klein (<100 mw)': 0.92, 'Middelgroot (100–500 mw)': 0.98, 'Groot (500–5.000 mw)': 1.04, 'Enterprise (>5.000 mw)': 1.10 };
+
+function getSelects() {
+  return { sector: document.getElementById('seg-sector')?.value || 'Zorg & Welzijn', regio: document.getElementById('seg-regio')?.value || 'Heel Nederland', grootte: document.getElementById('seg-grootte')?.value || 'Alle groottes' };
+}
+
+function updateMarketBars() {
+  const { sector, regio, grootte } = getSelects();
+  const d = marketData[sector] || marketData['Zorg & Welzijn'];
+  const rm = regionMod[regio] || 1.0;
+  const sm = sizeMod[grootte] || 1.0;
+
+  // Update market bar widths & labels for verzuim
+  const vMarkets = d.verzuim.map(v => +(v * (2 - rm * 0.5)).toFixed(1));
+  const vBars = document.querySelectorAll('#chart-verzuim .bm-bar-fill.market');
+  const vVals = document.querySelectorAll('#chart-verzuim .bm-bar-row:nth-child(2) .bm-bar-val');
+  const vMax = 10;
+  if (vBars.length >= 4) {
+    [vBars[0].style.width, vBars[1].style.width, vBars[2].style.width, vBars[3].style.width] =
+      vMarkets.map(v => Math.min(v/vMax*100,100)+'%');
+    if (vVals.length >= 4) {
+      vVals[0].textContent = vMarkets[0]+'%';
+      vVals[1].textContent = vMarkets[1]+'%';
+      vVals[2].textContent = vMarkets[2]+'%';
+      vVals[3].textContent = vMarkets[3]+'x';
+    }
+  }
+
+  // Salaris
+  const sMarkets = d.salaris.map(v => Math.round(v * rm * sm));
+  const sBars = document.querySelectorAll('#chart-salaris .bm-bar-fill.market');
+  const sVals = document.querySelectorAll('#chart-salaris .bm-bar-row:nth-child(2) .bm-bar-val');
+  if (sBars.length >= 4) {
+    sBars[0].style.width = Math.min(sMarkets[0]/6000*100,100)+'%';
+    sBars[1].style.width = Math.min(sMarkets[1]/6000*100,100)+'%';
+    sBars[2].style.width = Math.min(sMarkets[2]/6000*100,100)+'%';
+    sBars[3].style.width = Math.min(sMarkets[3]/6000*100,100)+'%';
+    if (sVals.length >= 4) {
+      sVals[0].textContent = '€'+sMarkets[0].toLocaleString('nl-NL');
+      sVals[1].textContent = '€'+sMarkets[1].toLocaleString('nl-NL');
+      sVals[2].textContent = '€'+sMarkets[2].toLocaleString('nl-NL');
+      sVals[3].textContent = '€'+sMarkets[3].toLocaleString('nl-NL');
+    }
+  }
+  runBenchmark();
+}
+
+// ── DRAG AND DROP (mouse-based, robust) ──
+function initDrag() {
+  const container = document.getElementById('bm-blokken-container');
+  if (!container) return;
+
+  let dragging = null, ghost = null, startY = 0, origRect = null;
+
+  container.addEventListener('mousedown', e => {
+    const handle = e.target.closest('.drag-handle');
+    if (!handle) return;
+    e.preventDefault();
+    dragging = handle.closest('.bm-blok');
+    origRect = dragging.getBoundingClientRect();
+    startY = e.clientY;
+
+    // Create ghost
+    ghost = dragging.cloneNode(true);
+    ghost.style.cssText = 'position:fixed;z-index:9999;pointer-events:none;opacity:0.85;box-shadow:0 8px 32px rgba(0,0,0,0.18);border-radius:12px;width:'+origRect.width+'px;left:'+origRect.left+'px;top:'+origRect.top+'px;background:white;transition:none;border:2px solid #C8102E;';
+    document.body.appendChild(ghost);
+    dragging.classList.add('is-dragging');
+  });
+
+  document.addEventListener('mousemove', e => {
+    if (!dragging || !ghost) return;
+    const dy = e.clientY - startY;
+    ghost.style.top = (origRect.top + dy) + 'px';
+
+    // Find which blok we're hovering over
+    const blokken = [...container.querySelectorAll('.bm-blok:not(.is-dragging)')];
+    blokken.forEach(b => b.classList.remove('drag-placeholder'));
+
+    const target = blokken.find(b => {
+      const r = b.getBoundingClientRect();
+      return e.clientY > r.top && e.clientY < r.bottom;
+    });
+    if (target) target.classList.add('drag-placeholder');
+  });
+
+  document.addEventListener('mouseup', e => {
+    if (!dragging || !ghost) return;
+    const blokken = [...container.querySelectorAll('.bm-blok:not(.is-dragging)')];
+    const target = blokken.find(b => b.classList.contains('drag-placeholder'));
+
+    if (target) {
+      const allBloks = [...container.querySelectorAll('.bm-blok')];
+      const srcIdx = allBloks.indexOf(dragging);
+      const dstIdx = allBloks.indexOf(target);
+      if (srcIdx < dstIdx) container.insertBefore(dragging, target.nextSibling);
+      else container.insertBefore(dragging, target);
+    }
+
+    blokken.forEach(b => b.classList.remove('drag-placeholder'));
+    dragging.classList.remove('is-dragging');
+    ghost.remove();
+    ghost = null;
+    dragging = null;
+  });
+}
+
+// ── PDF EXPORT ──
+function exportPDF() {
+  document.querySelectorAll('.bm-edit-form').forEach(f => f.style.display = 'none');
+  window.print();
+}
+
+// Init drag after DOM ready
+document.addEventListener('DOMContentLoaded', () => setTimeout(initDrag, 500));
+
+
+// ─── UPLOAD MODAL ───
+let uploadFile = null;
+
+function openUpload() {
+  const ov = document.getElementById('upload-overlay');
+  ov.style.cssText = ov.style.cssText.replace('display:none','display:flex');
+  ov.style.display = 'flex';
+}
+function closeWelcomeModal() {
+  document.getElementById('welcome-overlay').style.display = 'none';
+}
+
+function checkSegNudge() {
+  const selects = ['seg-sector','seg-vakgebied','seg-regio','seg-grootte','seg-groepering'];
+  const filled = selects.some(id => {
+    const el = document.getElementById(id);
+    return el && !el.disabled && el.value !== 'Algemeen';
+  });
+  const nudge = document.getElementById('seg-nudge');
+  if (nudge) nudge.style.display = filled ? 'block' : 'none';
+}
+
+function closeUpload() {
+  document.getElementById('upload-overlay').style.display = 'none';
+  clearFile();
+  document.getElementById('text-input').value = '';
+}
+function closeUploadOutside(e) {
+  if (e.target === document.getElementById('upload-overlay')) closeUpload();
+}
+function switchTab(tab) {
+  document.getElementById('tab-content-file').style.display = tab === 'file' ? 'block' : 'none';
+  document.getElementById('tab-content-text').style.display = tab === 'text' ? 'block' : 'none';
+  document.getElementById('tab-content-template').style.display = tab === 'template' ? 'block' : 'none';
+  ['file', 'text', 'template'].forEach(t => {
+    const btn = document.getElementById('tab-' + t);
+    if (!btn) return;
+    btn.style.background = tab === t ? '#1a2340' : 'white';
+    btn.style.color = tab === t ? 'white' : '#6b7280';
+  });
+  const footer = document.getElementById('process-btn');
+  if (footer) footer.parentElement.parentElement.style.display = tab === 'template' ? 'none' : 'flex';
+}
+
+function dzOver(e) { e.preventDefault(); document.getElementById('drop-zone').style.borderColor = '#C8102E'; document.getElementById('drop-zone').style.background = '#fff5f5'; }
+function dzLeave(e) { document.getElementById('drop-zone').style.borderColor = '#e0e0e0'; document.getElementById('drop-zone').style.background = '#fafafa'; }
+function dzDrop(e) {
+  e.preventDefault(); dzLeave(e);
+  const file = e.dataTransfer.files[0];
+  if (file) showFilePreview(file);
+}
+function handleFileSelect(e) { if (e.target.files[0]) showFilePreview(e.target.files[0]); }
+function showFilePreview(file) {
+  uploadFile = file;
+  document.getElementById('drop-zone').style.display = 'none';
+  const prev = document.getElementById('file-preview');
+  prev.style.display = 'flex';
+  document.getElementById('file-name').textContent = file.name;
+  document.getElementById('file-size').textContent = (file.size / 1024).toFixed(1) + ' KB · ' + file.name.split('.').pop().toUpperCase();
+}
+function clearFile() {
+  uploadFile = null;
+  const dz = document.getElementById('drop-zone');
+  if (dz) dz.style.display = 'block';
+  const prev = document.getElementById('file-preview');
+  if (prev) prev.style.display = 'none';
+  const inp = document.getElementById('file-input');
+  if (inp) inp.value = '';
+}
+
+// ── PARSE: extract HR data from raw text ──
+function parseHRText(raw) {
+  const text = raw.toLowerCase();
+  const found = {};
+
+  // Safe extractor using new RegExp() to avoid literal regex parsing issues
+  function tryMatch(pattern, str) {
+    try {
+      const m = str.match(new RegExp(pattern, 'i'));
+      if (m) return parseFloat(m[1].replace(',', '.'));
+    } catch(e) {}
+    return null;
+  }
+
+  function extract(patterns, key) {
+    for (const p of patterns) {
+      const v = tryMatch(p, text);
+      if (v !== null && !isNaN(v)) { found[key] = v; return; }
+    }
+  }
+
+  // Verzuim
+  extract(['kortdurend verzuim[^0-9]*([0-9.,]+)', 'short.?term[^0-9]*([0-9.,]+)'], 'verzuim-kort');
+  extract(['langdurend verzuim[^0-9]*([0-9.,]+)', 'long.?term[^0-9]*([0-9.,]+)'], 'verzuim-lang');
+  extract(['totaal verzuim[^0-9]*([0-9.,]+)', 'verzuim totaal[^0-9]*([0-9.,]+)', 'totale verzuim[^0-9]*([0-9.,]+)'], 'verzuim-totaal');
+  extract(['meldingsfrequentie[^0-9]*([0-9.,]+)', 'frequentie[^0-9]*([0-9.,]+)'], 'verzuim-freq');
+
+  // Salaris — match "junior: 2800" or "salaris junior 2800" etc
+  extract(['salaris junior[^0-9]*([0-9.,]+)', 'junior salaris[^0-9]*([0-9.,]+)', 'junior[^0-9]{1,10}([2-9][0-9]{3})'], 'sal-junior');
+  extract(['salaris medior[^0-9]*([0-9.,]+)', 'medior salaris[^0-9]*([0-9.,]+)', 'medior[^0-9]{1,10}([2-9][0-9]{3})'], 'sal-medior');
+  extract(['salaris senior[^0-9]*([0-9.,]+)', 'senior salaris[^0-9]*([0-9.,]+)', 'senior[^0-9]{1,10}([2-9][0-9]{3})'], 'sal-senior');
+
+
+  // Arbeidsvoorwaarden
+  extract(['vakantiedagen[^0-9]*([0-9.,]+)', 'vacation days[^0-9]*([0-9.,]+)', 'leave days[^0-9]*([0-9.,]+)'], 'arb-vakantie');
+  extract(['thuiswerk[^0-9]*([0-9.,]+)', 'remote[^0-9]*([0-9.,]+)', 'thuis werken[^0-9]*([0-9.,]+)'], 'arb-thuis');
+  extract(['pensioen[^0-9]*([0-9.,]+)', 'pension[^0-9]*([0-9.,]+)'], 'arb-pensioen');
+  extract(['reiskost[^0-9]*([0-9.,]+)', 'km vergoeding[^0-9]*([0-9.,]+)', 'kilometervergoeding[^0-9]*([0-9.,]+)'], 'arb-reis');
+
+  // Verloop
+  extract(['vrijwillig verloop[^0-9]*([0-9.,]+)', 'voluntary turnover[^0-9]*([0-9.,]+)', 'verloop vrijwillig[^0-9]*([0-9.,]+)'], 'vrl-vrijwillig');
+  extract(['retentie jaar 1[^0-9]*([0-9.,]+)', 'first year retention[^0-9]*([0-9.,]+)', 'jaar 1 retentie[^0-9]*([0-9.,]+)', 'retentie[^0-9]*([0-9.,]+)'], 'vrl-jaar1');
+  extract(['gem.{0,10}diensttijd[^0-9]*([0-9.,]+)', 'average tenure[^0-9]*([0-9.,]+)', 'diensttijd[^0-9]*([0-9.,]+)'], 'vrl-dienst');
+  extract(['promotie[^0-9]*([0-9.,]+)', 'promotion[^0-9]*([0-9.,]+)'], 'vrl-promotie');
+
+  // Leeftijd
+  extract(['18.{0,3}24[^0-9]*([0-9.,]+)', '18-24[^:]*:[^0-9]*([0-9.,]+)'], 'lft-18');
+  extract(['25.{0,3}34[^0-9]*([0-9.,]+)', '25-34[^:]*:[^0-9]*([0-9.,]+)'], 'lft-25');
+  extract(['35.{0,3}44[^0-9]*([0-9.,]+)', '35-44[^:]*:[^0-9]*([0-9.,]+)'], 'lft-35');
+  extract(['45.{0,3}54[^0-9]*([0-9.,]+)', '45-54[^:]*:[^0-9]*([0-9.,]+)'], 'lft-45');
+  extract(['55[^0-9]{1,5}([0-9.,]+)', '55 jaar[^0-9]*([0-9.,]+)'], 'lft-55');
+
+  return found;
+}
+
+// ── FILL FIELDS from parsed data ──
+function fillFields(data) {
+  const fieldMap = {
+    'verzuim-kort': 'inp-verzuim-kort',
+    'verzuim-lang': 'inp-verzuim-lang',
+    'verzuim-totaal': 'inp-verzuim-totaal',
+    'verzuim-freq': 'inp-verzuim-freq',
+    'sal-junior': 'inp-sal-junior',
+    'sal-medior': 'inp-sal-medior',
+    'sal-senior': 'inp-sal-senior',
+    'arb-vakantie': 'inp-arb-vakantie',
+    'arb-thuis': 'inp-arb-thuis',
+    'arb-pensioen': 'inp-arb-pensioen',
+    'arb-reis': 'inp-arb-reis',
+    'vrl-vrijwillig': 'inp-vrl-vrijwillig',
+    'vrl-jaar1': 'inp-vrl-jaar1',
+    'vrl-dienst': 'inp-vrl-dienst',
+    'vrl-promotie': 'inp-vrl-promotie',
+    'lft-18': 'inp-lft-18',
+    'lft-25': 'inp-lft-25',
+    'lft-35': 'inp-lft-35',
+    'lft-45': 'inp-lft-45',
+    'lft-55': 'inp-lft-55'
+  };
+
+  // Open edit forms for filled blocks
+  const blockFills = { verzuim: 0, sal: 0, arb: 0, vrl: 0, lft: 0 };
+
+  Object.entries(data).forEach(([key, val]) => {
+    const inputId = fieldMap[key];
+    if (inputId) {
+      const el = document.getElementById(inputId);
+      if (el) {
+        el.value = val;
+        el.style.background = '#ecfdf5';
+        el.style.borderColor = '#10b981';
+        setTimeout(() => { el.style.background = ''; el.style.borderColor = ''; }, 3000);
+        const prefix = key.split('-')[0];
+        if (prefix in blockFills) blockFills[prefix]++;
+      }
+    }
+  });
+
+  // Open edit forms for blocks with data
+  if (blockFills.verzuim > 0) document.getElementById('edit-verzuim').style.display = 'block';
+  if (blockFills.sal > 0) document.getElementById('edit-salaris').style.display = 'block';
+  if (blockFills.arb > 0) document.getElementById('edit-arb').style.display = 'block';
+  if (blockFills.vrl > 0) document.getElementById('edit-verloop').style.display = 'block';
+  if (blockFills.lft > 0) document.getElementById('edit-leeftijd').style.display = 'block';
+
+  runBenchmark();
+  return Object.keys(data).length;
+}
+
+function showToast(type, title, body) {
+  const toast = document.getElementById('toast');
+  toast.style.display = 'flex';
+  toast.style.background = type === 'success' ? '#f0fdf4' : type === 'warn' ? '#fefce8' : '#fff5f5';
+  toast.style.border = '1.5px solid ' + (type === 'success' ? '#10b981' : type === 'warn' ? '#f59e0b' : '#C8102E');
+  toast.style.color = '#1a2340';
+  document.getElementById('toast-icon').textContent = type === 'success' ? '✅' : type === 'warn' ? '⚠️' : '❌';
+  document.getElementById('toast-title').textContent = title;
+  document.getElementById('toast-body').textContent = body;
+  if (type === 'success') setTimeout(() => { toast.style.display = 'none'; }, 6000);
+}
+
+async function processUpload() {
+  const btn = document.getElementById('process-btn');
+  btn.textContent = 'Bezig...';
+  btn.disabled = true;
+
+  const activeTab = document.getElementById('tab-content-text').style.display === 'block' ? 'text' : 'file';
+  let rawText = '';
+
+  try {
+    if (activeTab === 'text') {
+      rawText = document.getElementById('text-input').value.trim();
+      if (!rawText) { showToast('error', 'Geen data ingevoerd', 'Plak eerst tekst in het tekstveld.'); return; }
+
+    } else {
+      if (!uploadFile) { showToast('error', 'Geen bestand geselecteerd', 'Sleep een bestand in het upload-vak.'); return; }
+      const ext = uploadFile.name.split('.').pop().toLowerCase();
+
+      if (ext === 'txt' || ext === 'csv') {
+        rawText = await uploadFile.text();
+      } else if (ext === 'xlsx' || ext === 'xls') {
+        const buf = await uploadFile.arrayBuffer();
+        const workbook = XLSX.read(buf, { type: 'array' });
+        const textParts = [];
+        workbook.SheetNames.forEach(sheetName => {
+          const sheet = workbook.Sheets[sheetName];
+          const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false, defval: '' });
+          rows.forEach(row => {
+            const parts = row.map(c => String(c).trim()).filter(c => c !== '');
+            if (parts.length >= 2) textParts.push(parts[0] + ': ' + parts[1]);
+            else if (parts.length === 1) textParts.push(parts[0]);
+          });
+        });
+        rawText = textParts.join('\n');
+      } else if (ext === 'docx') {
+        const buf = await uploadFile.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        const decoder = new TextDecoder();
+        const str = decoder.decode(bytes);
+        rawText = str.replace(/<[^>]+>/g, ' ').replace(/[^\x20-\x7E]/g, ' ').replace(/\s+/g, ' ');
+      } else {
+        rawText = await uploadFile.text();
+      }
+    }
+
+    const parsed = parseHRText(rawText);
+    const count = Object.keys(parsed).length;
+
+    if (count === 0) {
+      const missing = ['verzuim', 'salaris', 'vakantiedagen', 'verloop', 'leeftijd'];
+      showToast('error',
+        'Data niet bruikbaar',
+        'Geen herkenbare HR-velden gevonden. Zorg dat je data labels bevat zoals: "verzuim totaal", "salaris medior", "vakantiedagen", "retentie jaar 1", "25-34 jaar".'
+      );
+    } else if (count < 5) {
+      const filled = fillFields(parsed);
+      const fieldNames = Object.keys(parsed).join(', ');
+      showToast('warn',
+        'Gedeeltelijk ingevuld (' + count + ' velden)',
+        'Ingevuld: ' + fieldNames + '. Niet alle blokken konden worden gevuld — voeg ontbrekende velden handmatig toe.'
+      );
+      closeUpload();
+    } else {
+      fillFields(parsed);
+      showToast('success',
+        'Data is ingevuld! (' + count + ' velden)',
+        'Alle herkende waarden zijn automatisch verwerkt in de benchmark-blokken.'
+      );
+      closeUpload();
+    }
+
+  } catch(err) {
+    showToast('error', 'Fout bij verwerken', 'Kon het bestand niet lezen: ' + err.message);
+  } finally {
+    btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Verwerken';
+    btn.disabled = false;
+  }
+}
+
+
+// ── EXCEL EXPORT ──
+function exportExcel() {
+  // Collect all visible benchmark data into rows
+  const rows = [['Benchmark Export — Giant HR', '', '', '']];
+  rows.push(['Gegenereerd op', new Date().toLocaleDateString('nl-NL'), '', '']);
+  rows.push(['Sector', document.getElementById('seg-sector')?.value || '', 'Regio', document.getElementById('seg-regio')?.value || '']);
+  rows.push(['Vakgebied', document.getElementById('seg-vakgebied')?.value || '', 'Bedrijfsgrootte', document.getElementById('seg-grootte')?.value || '']);
+  rows.push(['Bedrijfsgroepering', document.getElementById('seg-groepering')?.value || '', '', '']);
+  rows.push(['', '', '', '']);
+  rows.push(['Metric', 'Jouw score', 'Marktgemiddelde', 'Status']);
+
+  // Extract from all visible blok metric rows
+  document.querySelectorAll('.bm-blok').forEach(blok => {
+    if (blok.style.display === 'none') return;
+    const title = blok.querySelector('.bm-blok-title')?.textContent?.trim() || '';
+    rows.push(['', '', '', '']);
+    rows.push(['-- ' + title + ' --', '', '', '']);
+    blok.querySelectorAll('.bm-metric-row').forEach(row => {
+      const label = row.querySelector('.bm-metric-label')?.textContent?.trim() || '';
+      const ownVal = row.querySelector('.bm-bar-row:first-child .bm-bar-val')?.textContent?.trim() || '—';
+      const mktVal = row.querySelector('.bm-bar-row:last-child .bm-bar-val')?.textContent?.trim() || '—';
+      const status = row.querySelector('.bm-status')?.textContent?.trim() || '—';
+      rows.push([label, ownVal, mktVal, status]);
+    });
+  });
+
+  // Build CSV content (Excel-compatible with semicolons for NL locale)
+  const csv = rows.map(r => r.map(cell => '"' + String(cell).replace(/"/g, '""') + '"').join(';')).join('\n');
+  const bom = '\uFEFF'; // UTF-8 BOM for Excel
+  const blob = new Blob([bom + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Giant_Benchmark_' + new Date().toISOString().slice(0,10) + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ── SALARISDATA: functie-gebaseerde benchmarks ──
+const functionSalaryData = {
+  'Verpleegkundige':          [2450, 3050, 3750],
+  'Verpleegkundig specialist':[3800, 4800, 6000],
+  'Verzorgende IG':           [2200, 2700, 3200],
+  'HR medewerker':            [2600, 3300, 4200],
+  'HR adviseur':              [3200, 4100, 5200],
+  'Recruiter':                [2700, 3500, 4600],
+  'Payroll medewerker':       [2400, 3000, 3800],
+  'Software developer':       [3500, 4800, 6500],
+  'Data engineer':            [3800, 5200, 7000],
+  'Data analist':             [3200, 4200, 5500],
+  'ICT beheerder':            [2900, 3700, 4800],
+  'UX designer':              [3000, 4000, 5500],
+  'Product manager':          [3800, 5000, 6800],
+  'Accountant':               [2800, 3800, 5000],
+  'Controller':               [3300, 4400, 5800],
+  'Financieel medewerker':    [2500, 3200, 4100],
+  'Boekhouder':               [2400, 3000, 3800],
+  'Logistiek medewerker':     [2300, 2900, 3600],
+  'Inkoper':                  [2900, 3700, 4800],
+  'Projectmanager':           [3500, 4600, 6200],
+  'Operations manager':       [4000, 5200, 7000],
+  'Marketing medewerker':     [2500, 3200, 4200],
+  'Communicatieadviseur':     [2800, 3600, 4700],
+  'Sales medewerker':         [2400, 3200, 4500],
+  'Account manager':          [2800, 3700, 5200],
+  'Pedagogisch medewerker':   [2300, 2800, 3400],
+  'Leerkracht':               [2900, 3600, 4500],
+  'Laborant':                 [2400, 3000, 3800],
+  'Onderzoeker':              [2900, 3800, 5200],
+  'Jurist':                   [3000, 4100, 5700],
+  'Compliance medewerker':    [2800, 3700, 5000],
+  'Facility manager':         [3000, 3900, 5200],
+  'Teamleider':               [3200, 4200, 5800],
+  'Manager':                  [4500, 6000, 8500],
+};
+
+let currentSalaryMarket = [2900, 3650, 4400];
+
+function updateSalaryMarketDisplay(vals) {
+  const maxSal = 10000;
+  [['bar-sal-junior-mkt','val-sal-junior-mkt'],['bar-sal-medior-mkt','val-sal-medior-mkt'],['bar-sal-senior-mkt','val-sal-senior-mkt']].forEach(([bId,vId],i) => {
+    const b = document.getElementById(bId); const v = document.getElementById(vId);
+    if (b) b.style.width = Math.min(vals[i]/maxSal*100,100)+'%';
+    if (v) v.textContent = '€'+vals[i].toLocaleString('nl-NL');
+  });
+}
+
+function onFunctieChange() {
+  const fn = document.getElementById('sal-functie')?.value?.trim();
+  if (fn && functionSalaryData[fn]) {
+    currentSalaryMarket = functionSalaryData[fn];
+    updateSalaryMarketDisplay(currentSalaryMarket);
+    runBenchmark();
+  } else if (!fn) {
+    if (typeof updateMarketBars === 'function') updateMarketBars();
+  }
+}
+
+function toggleSalarishuisPanel() {
+  const p = document.getElementById('salarishuis-panel');
+  if (p) p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+
+async function handleSalarishuisUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  let rawText = '';
+  const ext = file.name.split('.').pop().toLowerCase();
+  try {
+    if (ext === 'csv' || ext === 'txt') {
+      rawText = await file.text();
+    } else if ((ext === 'xlsx' || ext === 'xls') && typeof XLSX !== 'undefined') {
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(buf, { type: 'array' });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      rawText = XLSX.utils.sheet_to_json(ws, { header:1, raw:false, defval:'' }).map(r => r.join(';')).join('\n');
+    }
+    renderSalarishuisRows(parseSalarishuisData(rawText));
+  } catch(e) {
+    document.getElementById('salarishuis-rows').innerHTML = '<div style="color:#ef4444;font-size:12px;padding:12px">Fout bij lezen: '+e.message+'</div>';
+  }
+}
+
+function parseSalarishuisData(text) {
+  const levelMap = { junior:0, jr:0, medior:1, mid:1, senior:2, sr:2, lead:2 };
+  const results = [];
+  for (const line of text.split('\n').map(l=>l.trim()).filter(l=>l)) {
+    const cols = line.split(/[;,\t]/).map(c=>c.trim().replace(/^"|"$/g,''));
+    if (cols.length < 2) continue;
+    const raw = cols[cols.length-1].replace(',','.').replace(/[^0-9.]/g,'');
+    const salary = parseFloat(raw);
+    if (!salary || salary < 1000) continue;
+    let functie = cols[0], level = null;
+    if (cols.length >= 3) {
+      level = levelMap[cols[1].toLowerCase()] ?? null;
+    } else {
+      for (const [lk,li] of Object.entries(levelMap)) {
+        if (new RegExp('\\b'+lk+'\\b','i').test(functie)) { level=li; functie=functie.replace(new RegExp(lk,'i'),'').trim(); break; }
+      }
+    }
+    if (functie) results.push({ functie: functie.trim(), level, salary });
+  }
+  return results;
+}
+
+function renderSalarishuisRows(data) {
+  const container = document.getElementById('salarishuis-rows');
+  if (!container) return;
+  if (!data.length) {
+    container.innerHTML = '<div style="text-align:center;padding:16px;color:#ef4444;font-size:12px;border:1.5px dashed #fca5a5;border-radius:8px">Geen functies herkend — verwacht formaat: Functie;Niveau;Salaris</div>';
+    return;
+  }
+  const levels = ['Junior','Medior','Senior'];
+  const grouped = {};
+  data.forEach(d => { (grouped[d.functie] = grouped[d.functie]||[]).push(d); });
+  let html = '';
+  for (const [fn, rows] of Object.entries(grouped)) {
+    const mktVals = functionSalaryData[fn] || null;
+    html += `<div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #f3f4f6">
+      <div style="font-size:12px;font-weight:700;color:#1a2340;margin-bottom:8px">${fn}${mktVals?'':' <span style="font-size:10px;color:#9ca3af;font-weight:400">(geen marktdata)</span>'}</div>`;
+    rows.forEach(r => {
+      const lvl = r.level!=null ? levels[r.level] : '—';
+      const mkt = mktVals && r.level!=null ? mktVals[r.level] : null;
+      const ownPct = Math.min(r.salary/10000*100,100).toFixed(1);
+      const mktPct = mkt ? Math.min(mkt/10000*100,100).toFixed(1) : 0;
+      html += `<div class="bm-metric-row">
+        <div class="bm-metric-label">${lvl}</div>
+        <div class="bm-bar-group">
+          <div class="bm-bar-row"><span class="bm-bar-tag own">Jij</span><div class="bm-bar-track"><div class="bm-bar-fill own" style="width:${ownPct}%"></div></div><span class="bm-bar-val">€${Math.round(r.salary).toLocaleString('nl-NL')}</span></div>
+          ${mkt?`<div class="bm-bar-row"><span class="bm-bar-tag market">Markt</span><div class="bm-bar-track"><div class="bm-bar-fill market" style="width:${mktPct}%"></div></div><span class="bm-bar-val">€${mkt.toLocaleString('nl-NL')}</span></div>`:''}
+        </div>
+        <div class="bm-status">${mkt?getStatus(r.salary,mkt,true):''}</div>
+      </div>`;
+    });
+    html += '</div>';
+  }
+  container.innerHTML = html;
+}
+</script>
+
+<!-- Floating ? button — always visible on all pages -->
+<button onclick="floatingHelpClick()" title="Uitleg / testomgeving info" style="position:fixed;bottom:32px;right:32px;width:54px;height:54px;border-radius:50%;background:#C8102E;border:none;color:white;font-size:24px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 6px 20px rgba(200,16,46,0.4);transition:all .2s;z-index:3999" onmouseover="this.style.transform='scale(1.1)';this.style.boxShadow='0 8px 28px rgba(200,16,46,0.55)'" onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 6px 20px rgba(200,16,46,0.4)'">?</button>
+<script>
+function floatingHelpClick() {
+  var benchmark = document.getElementById('page-benchmark');
+  var onBenchmark = benchmark && benchmark.style.display !== 'none';
+  if (onBenchmark) {
+    if (typeof startBenchmarkTour === 'function') startBenchmarkTour();
+    return;
+  }
+  // Alle overige pagina's (incl. retentie en startscherm): welkom-modal openen
+  var ov = document.getElementById('welcome-overlay');
+  if (ov) ov.style.display = 'flex';
+}
+</script>
+
+<!-- MODALS & TOAST -->
+
+<!-- ===== WELCOME MODAL ===== -->
+<div id="welcome-overlay" style="display:flex;position:fixed;inset:0;background:rgba(26,35,64,0.6);z-index:4000;align-items:center;justify-content:center">
+  <div style="background:white;border-radius:18px;width:520px;max-width:92vw;box-shadow:0 24px 80px rgba(0,0,0,0.3);overflow:hidden;animation:fadeUp .3s ease">
+    <div style="background:#1a2340;padding:24px 28px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#C8102E;margin-bottom:8px">Prototype · Testomgeving</div>
+        <div style="font-size:20px;font-weight:700;color:white;line-height:1.3">Welkom in de Giant HR testomgeving</div>
+      </div>
+      <div style="width:44px;height:44px;border-radius:12px;background:#C8102E;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🧪</div>
+    </div>
+    <div style="padding:24px 28px">
+      <p style="font-size:13px;color:#4b5563;line-height:1.7;margin:0 0 20px">Alle getoonde data is <strong>fictief</strong> en uitsluitend bedoeld als illustratie. Er worden geen echte arbeidsmarktcijfers gebruikt. Niets wat je invult of uploadt wordt opgeslagen of gedeeld.</p>
+      <div style="background:#f9fafb;border-radius:12px;padding:18px 20px;margin-bottom:20px">
+        <div style="font-size:12px;font-weight:700;color:#1a2340;text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px">Wat ga je vandaag testen?</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:flex-start;gap:14px">
+            <div style="width:32px;height:32px;border-radius:9px;background:#fff5f5;border:1.5px solid #C8102E;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#C8102E;flex-shrink:0">1</div>
+            <div>
+              <div style="font-size:14px;font-weight:700;color:#1a2340">Retentiemodule</div>
+              <div style="font-size:12px;color:#6b7280;margin-top:3px;line-height:1.5">Inzicht in verlooprisico, actief zoekgedrag en mobiliteit — gesegmenteerd op vakgebied en functiegroepniveau.</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px">
+            <div style="width:32px;height:32px;border-radius:9px;background:#fff5f5;border:1.5px solid #C8102E;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#C8102E;flex-shrink:0">2</div>
+            <div>
+              <div style="font-size:14px;font-weight:700;color:#1a2340">Benchmarkmodule</div>
+              <div style="font-size:12px;color:#6b7280;margin-top:3px;line-height:1.5">Vergelijk je eigen HR-data met marktgemiddelden. Upload je eigen cijfers voor een persoonlijke benchmark op jouw segment.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:#9ca3af;line-height:1.6;margin-bottom:22px">Loop je ergens tegenaan, of mis je iets? Geef het gerust aan — dat is precies wat deze sessie waardevol maakt.</div>
+      <button onclick="closeWelcomeModal()" style="width:100%;background:#C8102E;color:white;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;transition:background .2s" onmouseover="this.style.background='#a00d25'" onmouseout="this.style.background='#C8102E'">
+        Begrepen — start de sessie →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== UPLOAD MODAL ===== -->
+<div id="upload-overlay" style="display:none;position:fixed;inset:0;background:rgba(26,35,64,0.45);z-index:2000;align-items:center;justify-content:center" onclick="closeUploadOutside(event)">
+  <div id="upload-modal" style="background:white;border-radius:16px;width:560px;max-width:94vw;box-shadow:0 24px 80px rgba(0,0,0,0.2);overflow:hidden;animation:fadeUp .25s ease">
+
+    <!-- Header -->
+    <div style="padding:22px 24px 0;display:flex;align-items:flex-start;justify-content:space-between">
+      <div>
+        <div style="font-size:17px;font-weight:700;color:#1a2340">Data uploaden</div>
+        <div style="font-size:12px;color:#9ca3af;margin-top:3px">Upload een bestand of plak je data als tekst — wij vullen de blokken automatisch in</div>
+      </div>
+      <button onclick="closeUpload()" style="background:none;border:none;cursor:pointer;color:#9ca3af;font-size:20px;line-height:1;padding:0 0 0 12px">✕</button>
+    </div>
+
+    <!-- Tab selector -->
+    <div style="display:flex;gap:0;padding:18px 24px 0">
+      <button id="tab-file" onclick="switchTab('file')" style="flex:1;padding:9px;border:1px solid #e0e0e0;border-radius:8px 0 0 8px;background:#1a2340;color:white;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .2s">📄 Bestand</button>
+      <button id="tab-template" onclick="switchTab('template')" style="flex:1;padding:9px;border:1px solid #e0e0e0;border-left:none;border-radius:0;background:white;color:#6b7280;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .2s">⬇️ Template</button>
+      <button id="tab-text" onclick="switchTab('text')" style="flex:1;padding:9px;border:1px solid #e0e0e0;border-left:none;border-radius:0 8px 8px 0;background:white;color:#6b7280;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .2s">✏️ Tekst</button>
+    </div>
+
+    <!-- File tab -->
+    <div id="tab-content-file" style="padding:20px 24px">
+      <div id="drop-zone" onclick="document.getElementById('file-input').click()" ondragover="dzOver(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event)"
+        style="border:2px dashed #e0e0e0;border-radius:12px;padding:36px 20px;text-align:center;cursor:pointer;transition:all .2s;background:#fafafa">
+        <div style="font-size:32px;margin-bottom:8px">📂</div>
+        <div style="font-size:14px;font-weight:600;color:#1a2340;margin-bottom:4px">Sleep een bestand hierheen</div>
+        <div style="font-size:12px;color:#9ca3af">of klik om te bladeren · .xlsx, .csv, .docx, .txt ondersteund</div>
+        <input type="file" id="file-input" accept=".xlsx,.csv,.docx,.txt,.xls" style="display:none" onchange="handleFileSelect(event)">
+      </div>
+      <div id="file-preview" style="display:none;margin-top:14px;padding:12px 14px;background:#f4f4f4;border-radius:8px;font-size:13px;color:#1a2340;display:none;align-items:center;gap:10px">
+        <span style="font-size:20px">📄</span>
+        <div style="flex:1">
+          <div id="file-name" style="font-weight:600"></div>
+          <div id="file-size" style="font-size:11px;color:#9ca3af;margin-top:1px"></div>
+        </div>
+        <button onclick="clearFile()" style="background:none;border:none;cursor:pointer;color:#9ca3af;font-size:16px">✕</button>
+      </div>
+    </div>
+
+    <!-- Text tab -->
+    <div id="tab-content-text" style="padding:20px 24px;display:none">
+      <div style="font-size:12px;color:#6b7280;margin-bottom:8px">Plak hieronder je HR-data als tekst, CSV of elk ander formaat</div>
+      <textarea id="text-input" placeholder="Bijv:
+Verzuim totaal: 4.2%
+Kortdurend verzuim: 2.1%
+Gem. salaris medior: €3800
+Vakantiedagen: 27
+Verloop vrijwillig: 14%
+Retentie jaar 1: 72%
+Leeftijd 25-34: 38%
+..." style="width:100%;height:180px;border:1.5px solid #e0e0e0;border-radius:10px;padding:12px;font-size:13px;font-family:inherit;color:#1a2340;resize:vertical;outline:none;line-height:1.6" onfocus="this.style.borderColor='#C8102E'" onblur="this.style.borderColor='#e0e0e0'"></textarea>
+    </div>
+
+    <!-- Template tab -->
+    <div id="tab-content-template" style="padding:20px 24px;display:none">
+      <div style="border:2px dashed #e0e0e0;border-radius:12px;padding:32px 20px;text-align:center;background:#fafafa">
+        <div style="font-size:32px;margin-bottom:10px">📥</div>
+        <div style="font-size:15px;font-weight:700;color:#1a2340;margin-bottom:6px">Download het Giant Benchmark Template</div>
+        <div style="font-size:12px;color:#6b7280;margin-bottom:20px;line-height:1.6">Vul het Excel-bestand in met jouw organisatiegegevens<br>en upload het daarna via het tabblad <strong>Bestand</strong>.</div>
+        <a id="template-dl-link" href="templates/Giant_Benchmark_Template.xlsx" download="Giant_Benchmark_Template.xlsx" style="display:inline-flex;align-items:center;gap:8px;padding:11px 24px;background:#C8102E;color:white;text-decoration:none;border-radius:8px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Giant_Benchmark_Template.xlsx
+        </a>
+        <div style="margin-top:16px;font-size:11px;color:#9ca3af">Bevat alle velden: verzuim · salaris · arbeidsvoorwaarden · verloop · leeftijdsopbouw</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="padding:0 24px 22px;display:flex;align-items:center;justify-content:space-between">
+      <div id="upload-hint" style="font-size:12px;color:#9ca3af">Ondersteunde velden: verzuim, salaris, arbeidsvoorwaarden, verloop, leeftijdsopbouw</div>
+      <div style="display:flex;gap:10px">
+        <button onclick="closeUpload()" style="padding:9px 18px;background:white;border:1px solid #e0e0e0;border-radius:8px;font-size:13px;font-family:inherit;cursor:pointer;color:#6b7280">Annuleren</button>
+        <button onclick="processUpload()" id="process-btn" style="padding:9px 20px;background:#C8102E;color:white;border:none;border-radius:8px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:7px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Verwerken
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast" style="display:none;position:fixed;bottom:30px;left:50%;transform:translateX(-50%);z-index:3000;padding:14px 22px;border-radius:10px;font-size:14px;font-weight:600;box-shadow:0 8px 32px rgba(0,0,0,0.15);align-items:center;gap:10px;min-width:320px;max-width:480px;animation:fadeUp .3s ease">
+  <span id="toast-icon" style="font-size:18px"></span>
+  <div style="flex:1">
+    <div id="toast-title" style="font-weight:700;margin-bottom:2px"></div>
+    <div id="toast-body" style="font-size:12px;font-weight:400;line-height:1.4;opacity:.85"></div>
+  </div>
+  <button onclick="this.parentElement.style.display='none'" style="background:none;border:none;cursor:pointer;opacity:.6;font-size:16px;flex-shrink:0">✕</button>
+</div>
+
+<script src="js/landing.js"></script>
+<script src="js/navigation.js?v=2"></script>
+<script src="js/dashboard.js"></script>
+<!-- js/benchmark.js en js/upload.js niet meer geladen: dezelfde functies staan inline verderop in dit bestand. De externe bestanden gooiden SyntaxErrors door dubbele declaraties (marketData / uploadFile). -->
+<script>
+// Cascade segmentatie – inline zodat browserCache van benchmark.js geen invloed heeft
+var _sectorVakgebieden = {
+  'Zorg & Welzijn':        ['HR & People','Finance & Control','IT & Development','Operations & Logistiek','Zorg & Verpleging','Juridisch & Compliance','Facilitair & Vastgoed','Customer Service & Support','Pedagogiek & Onderwijs'],
+  'Financiële diensten':   ['HR & People','Finance & Control','IT & Development','Marketing & Communicatie','Operations & Logistiek','Sales & Commercieel','Juridisch & Compliance','Facilitair & Vastgoed','Customer Service & Support','Inkoop & Procurement'],
+  'Kinderopvang':          ['HR & People','Finance & Control','Operations & Logistiek','Zorg & Verpleging','Juridisch & Compliance','Customer Service & Support','Pedagogiek & Onderwijs'],
+  'IT & Technologie':      ['HR & People','Finance & Control','IT & Development','Marketing & Communicatie','Operations & Logistiek','Sales & Commercieel','Juridisch & Compliance','R&D & Onderzoek','Customer Service & Support','Techniek & Engineering','Inkoop & Procurement'],
+  'Productie & Industrie': ['HR & People','Finance & Control','IT & Development','Operations & Logistiek','Sales & Commercieel','Juridisch & Compliance','Techniek & Engineering','R&D & Onderzoek','Inkoop & Procurement','Facilitair & Vastgoed'],
+  'Overheid':              ['HR & People','Finance & Control','IT & Development','Marketing & Communicatie','Operations & Logistiek','Zorg & Verpleging','Juridisch & Compliance','Facilitair & Vastgoed','Beleid & Strategie','Inkoop & Procurement','Pedagogiek & Onderwijs'],
+  'Retail':                ['HR & People','Finance & Control','IT & Development','Marketing & Communicatie','Operations & Logistiek','Sales & Commercieel','Juridisch & Compliance','Customer Service & Support','Inkoop & Procurement','Facilitair & Vastgoed']
+};
+var _allRegio      = ['Noord-Holland','Zuid-Holland','Zeeland','Noord-Brabant','Utrecht','Gelderland','Overijssel','Flevoland','Friesland','Groningen','Drenthe','Limburg'];
+var _allGrootte    = ['Klein (<100 mw)','Middelgroot (100–500 mw)','Groot (500–5.000 mw)','Enterprise (>5.000 mw)'];
+var _allGroepering = ['Beursgenoteerd','Familie- / eigenaarsbedrijf','Non-profit / stichting','Overheid / publiek','Scale-up / startup','Multinationale organisatie','Coöperatie'];
+
+function cascadeReset(fromId) {
+  var chain = ['seg-vakgebied','seg-regio','seg-grootte','seg-groepering'];
+  var start = chain.indexOf(fromId);
+  if (start === -1) return;
+  for (var i = start; i < chain.length; i++) {
+    var el = document.getElementById(chain[i]);
+    if (!el) continue;
+    el.innerHTML = '<option>Algemeen</option>';
+    el.disabled = true;
+  }
+}
+function onSectorChange() {
+  var sector = document.getElementById('seg-sector').value;
+  cascadeReset('seg-vakgebied');
+  if (sector !== 'Algemeen') {
+    var vak = document.getElementById('seg-vakgebied');
+    var opts = _sectorVakgebieden[sector] || [];
+    vak.innerHTML = '<option>Algemeen</option>' + opts.map(function(v){ return '<option>' + v + '</option>'; }).join('');
+    vak.disabled = false;
+  }
+  if (typeof updateMarketBars === 'function') updateMarketBars();
+}
+function onVakgebiedChange() {
+  cascadeReset('seg-regio');
+  if (document.getElementById('seg-vakgebied').value !== 'Algemeen') {
+    var el = document.getElementById('seg-regio');
+    el.innerHTML = '<option>Algemeen</option>' + _allRegio.map(function(v){ return '<option>' + v + '</option>'; }).join('');
+    el.disabled = false;
+  }
+  if (typeof updateMarketBars === 'function') updateMarketBars();
+}
+function onRegioChange() {
+  cascadeReset('seg-grootte');
+  if (document.getElementById('seg-regio').value !== 'Algemeen') {
+    var el = document.getElementById('seg-grootte');
+    el.innerHTML = '<option>Algemeen</option>' + _allGrootte.map(function(v){ return '<option>' + v + '</option>'; }).join('');
+    el.disabled = false;
+  }
+  if (typeof updateMarketBars === 'function') updateMarketBars();
+}
+function onGrootteChange() {
+  cascadeReset('seg-groepering');
+  if (document.getElementById('seg-grootte').value !== 'Algemeen') {
+    var el = document.getElementById('seg-groepering');
+    el.innerHTML = '<option>Algemeen</option>' + _allGroepering.map(function(v){ return '<option>' + v + '</option>'; }).join('');
+    el.disabled = false;
+  }
+  if (typeof updateMarketBars === 'function') updateMarketBars();
+}
+
+// ── Drag & drop kaarten ──
+(function() {
+  var dragged = null;
+  var dragClass = '';
+
+  function saveOrder(gridId, itemClass) {
+    var grid = document.getElementById(gridId);
+    if (!grid) return;
+    var order = Array.from(grid.querySelectorAll(itemClass)).map(function(el) {
+      return el.getAttribute('data-card-id') || el.className;
+    });
+    localStorage.setItem('card-order-v2-' + gridId, JSON.stringify(order));
+  }
+
+  function restoreOrder(gridId, itemClass) {
+    var grid = document.getElementById(gridId);
+    if (!grid) return;
+    var saved = localStorage.getItem('card-order-v2-' + gridId);
+    if (!saved) return;
+    var order;
+    try { order = JSON.parse(saved); } catch(e) { return; }
+    order.forEach(function(cardId) {
+      var el = grid.querySelector('[data-card-id="' + cardId + '"]');
+      if (el) grid.appendChild(el);
+    });
+  }
+
+  function makeDraggable(gridId, itemClass) {
+    var grid = document.getElementById(gridId);
+    if (!grid) return;
+
+    restoreOrder(gridId, itemClass);
+
+    grid.querySelectorAll(itemClass).forEach(function(card) {
+      card.addEventListener('dragstart', function(e) {
+        dragged = e.currentTarget;
+        dragClass = itemClass;
+        e.dataTransfer.effectAllowed = 'move';
+        // Render clone as ghost image, then immediately hide original
+        var clone = dragged.cloneNode(true);
+        clone.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:' + dragged.offsetWidth + 'px;pointer-events:none;';
+        document.body.appendChild(clone);
+        e.dataTransfer.setDragImage(clone, e.offsetX, e.offsetY);
+        requestAnimationFrame(function() {
+          dragged.style.opacity = '0';
+          dragged.style.pointerEvents = 'none';
+          document.body.removeChild(clone);
+        });
+      });
+      card.addEventListener('dragend', function() {
+        dragged.style.opacity = '';
+        dragged.style.pointerEvents = '';
+        grid.querySelectorAll(itemClass).forEach(function(c) { c.classList.remove('drag-over'); });
+        saveOrder(gridId, itemClass);
+        dragged = null;
+      });
+    });
+
+    grid.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      var target = e.target.closest(itemClass);
+      if (!target || target === dragged) return;
+      grid.querySelectorAll(itemClass).forEach(function(c) { c.classList.remove('drag-over'); });
+      target.classList.add('drag-over');
+    });
+
+    grid.addEventListener('drop', function(e) {
+      e.preventDefault();
+      var target = e.target.closest(itemClass);
+      if (!target || target === dragged) return;
+      target.classList.remove('drag-over');
+      var items = Array.from(grid.querySelectorAll(itemClass));
+      var fromIdx = items.indexOf(dragged);
+      var toIdx = items.indexOf(target);
+      if (fromIdx < toIdx) {
+        grid.insertBefore(dragged, target.nextSibling);
+      } else {
+        grid.insertBefore(dragged, target);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      makeDraggable('card-grid', '.card');
+      makeDraggable('simple-card-grid', '.simple-card');
+    });
+  } else {
+    makeDraggable('card-grid', '.card');
+    makeDraggable('simple-card-grid', '.simple-card');
+  }
+})();
+
+// ── BENCHMARK TOUR ──
+var _bmTourSteps = [
+  {
+    selector: '#bm-segmentatie',
+    title: 'Segmentatie',
+    text: 'Selecteer hier waar je op wilt benchmarken. Doorloop de volgorde: sector, vakgebied, regio, bedrijfsgrootte en bedrijfsgroepering.',
+    placement: 'bottom'
+  },
+  {
+    selector: '#bm-blokken-beheer',
+    title: 'Blokken beheren',
+    text: 'Vink aan op welke onderwerpen jij wilt benchmarken.',
+    placement: 'bottom'
+  },
+  {
+    selector: '#bm-blokken-container',
+    title: 'Benchmark blokken',
+    text: 'Zie direct live de resultaten van de door jou ingevulde data. Bij salarisdata: zoek naar een specifieke sector of functie, of upload je gehele salarishuis en krijg gelijk een overzicht van mogelijk te zoeken functies.',
+    placement: 'top'
+  },
+  {
+    selector: '#bm-view-toggle',
+    title: 'Weergave switchen',
+    text: 'Zie je het liever in uitgeschreven cijfers dan visuele balkjes? Switch dat hier.',
+    placement: 'bottom'
+  },
+  {
+    selector: '.pdf-bar',
+    title: 'Exporteren',
+    text: 'Exporteer het overzicht direct naar PDF of Excel.',
+    placement: 'top'
+  }
+];
+var _bmTourIdx = 0;
+var _bmTourResizeBound = false;
+
+function startBenchmarkTour() {
+  // Alleen op de benchmark-pagina
+  var page = document.getElementById('page-benchmark');
+  if (!page || page.style.display === 'none') return;
+  _bmTourIdx = 0;
+  document.getElementById('bm-tour').style.display = 'block';
+  if (!_bmTourResizeBound) {
+    window.addEventListener('resize', _bmTourReposition);
+    window.addEventListener('scroll', _bmTourReposition, true);
+    _bmTourResizeBound = true;
+  }
+  _renderBenchmarkTour();
+}
+
+function nextBenchmarkTour() {
+  _bmTourIdx++;
+  if (_bmTourIdx >= _bmTourSteps.length) {
+    closeBenchmarkTour();
+    return;
+  }
+  _renderBenchmarkTour();
+}
+
+function closeBenchmarkTour() {
+  var t = document.getElementById('bm-tour');
+  if (t) t.style.display = 'none';
+}
+
+function _bmTourReposition() {
+  if (document.getElementById('bm-tour').style.display === 'none') return;
+  var step = _bmTourSteps[_bmTourIdx];
+  var target = document.querySelector(step.selector);
+  if (target) _positionBenchmarkTour(target, step);
+}
+
+function _renderBenchmarkTour() {
+  var step = _bmTourSteps[_bmTourIdx];
+  var target = document.querySelector(step.selector);
+  if (!target) { closeBenchmarkTour(); return; }
+
+  document.getElementById('bm-tour-progress').textContent = (_bmTourIdx + 1) + ' / ' + _bmTourSteps.length;
+  document.getElementById('bm-tour-title').textContent = step.title;
+  document.getElementById('bm-tour-text').textContent = step.text;
+  var btn = document.getElementById('bm-tour-btn');
+  btn.textContent = (_bmTourIdx === _bmTourSteps.length - 1) ? 'Sluiten' : 'Volgende';
+  var skip = document.getElementById('bm-tour-skip');
+  skip.style.display = (_bmTourIdx === _bmTourSteps.length - 1) ? 'none' : 'inline-block';
+
+  // Scroll target eerst in beeld, daarna positioneer
+  try { target.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch(e) { target.scrollIntoView(); }
+  setTimeout(function() { _positionBenchmarkTour(target, step); }, 320);
+}
+
+function _positionBenchmarkTour(target, step) {
+  var rect = target.getBoundingClientRect();
+  var pad = 8;
+  var spot = document.getElementById('bm-tour-spotlight');
+  spot.style.top = (rect.top - pad) + 'px';
+  spot.style.left = (rect.left - pad) + 'px';
+  spot.style.width = (rect.width + 2 * pad) + 'px';
+  spot.style.height = (rect.height + 2 * pad) + 'px';
+
+  var popup = document.getElementById('bm-tour-popup');
+  var popupW = popup.offsetWidth || 320;
+  var popupH = popup.offsetHeight || 180;
+  var vw = window.innerWidth;
+  var vh = window.innerHeight;
+  var gap = 18;
+
+  var placement = step.placement || 'bottom';
+  if (placement === 'bottom' && rect.bottom + popupH + gap > vh - 10) placement = 'top';
+  if (placement === 'top' && rect.top - popupH - gap < 10) placement = 'bottom';
+
+  var top, left;
+  if (placement === 'bottom') {
+    top = rect.bottom + gap;
+    left = rect.left + rect.width / 2 - popupW / 2;
+  } else if (placement === 'top') {
+    top = rect.top - popupH - gap;
+    left = rect.left + rect.width / 2 - popupW / 2;
+  } else if (placement === 'right') {
+    top = rect.top + rect.height / 2 - popupH / 2;
+    left = rect.right + gap;
+  } else {
+    top = rect.top + rect.height / 2 - popupH / 2;
+    left = rect.left - popupW - gap;
+  }
+
+  left = Math.max(10, Math.min(left, vw - popupW - 10));
+  top = Math.max(10, Math.min(top, vh - popupH - 10));
+
+  popup.style.top = top + 'px';
+  popup.style.left = left + 'px';
+
+  // Pijl positioneren
+  var arrow = document.getElementById('bm-tour-arrow');
+  arrow.style.top = ''; arrow.style.bottom = '';
+  arrow.style.left = ''; arrow.style.right = '';
+  arrow.style.boxShadow = '';
+  var targetCenterX = rect.left + rect.width / 2;
+  var targetCenterY = rect.top + rect.height / 2;
+  if (placement === 'bottom') {
+    arrow.style.top = '-7px';
+    var ax = Math.max(14, Math.min(popupW - 28, targetCenterX - left - 7));
+    arrow.style.left = ax + 'px';
+    arrow.style.boxShadow = '-2px -2px 3px rgba(0,0,0,0.04)';
+  } else if (placement === 'top') {
+    arrow.style.bottom = '-7px';
+    var ax2 = Math.max(14, Math.min(popupW - 28, targetCenterX - left - 7));
+    arrow.style.left = ax2 + 'px';
+    arrow.style.boxShadow = '2px 2px 3px rgba(0,0,0,0.04)';
+  } else if (placement === 'right') {
+    arrow.style.left = '-7px';
+    var ay = Math.max(14, Math.min(popupH - 28, targetCenterY - top - 7));
+    arrow.style.top = ay + 'px';
+  } else {
+    arrow.style.right = '-7px';
+    var ay2 = Math.max(14, Math.min(popupH - 28, targetCenterY - top - 7));
+    arrow.style.top = ay2 + 'px';
+  }
+}
+
+// ESC sluit de tour
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    var t = document.getElementById('bm-tour');
+    if (t && t.style.display !== 'none') closeBenchmarkTour();
+  }
+});
+</script>
+</body>
+</html>
